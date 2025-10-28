@@ -1,0 +1,154 @@
+﻿{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "SchoolBoard",
+  "namespace" : "modell.data",
+  "isBusinessCaseData" : false,
+  "entity" : {
+    "tableName" : "kr_pb_sd_SchoolBoard"
+  },
+  "fields" : [
+    {
+      "name" : "traeger_nr",
+      "type" : "Integer",
+      "comment" : "Alias: Traegernummer",
+      "modifiers" : [ "PERSISTENT", "ID" ],
+      "entity" : {
+        "databaseFieldLength" : null,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "traegbez_1",
+      "type" : "String",
+      "comment" : "Alias: Traegerbezeichnung_1",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : 80,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "traegbez_2",
+      "type" : "String",
+      "comment" : "Alias: Traegerbezeichnung_2",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : 80,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "traegbez_3",
+      "type" : "String",
+      "comment" : "Alias: Traegerbezeichnung_3",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : 80,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "kurzbez",
+      "type" : "String",
+      "comment" : "Alias: Kurzbezeichnung",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : 80,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "plz",
+      "type" : "Integer",
+      "comment" : "Alias: Postleitzahl",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : null,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "ort",
+      "type" : "String",
+      "comment" : "Alias: Ort",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : 40,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "strasse",
+      "type" : "String",
+      "comment" : "Alias: Strasse",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : 60,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "tel_vorw_t",
+      "type" : "Integer",
+      "comment" : "Alias: Telefonvorwahl (Träger)",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : null,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "telefon_t",
+      "type" : "Integer",
+      "comment" : "Alias: Telefon (Träger)",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : null,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "fax_vorw_t",
+      "type" : "Integer",
+      "comment" : "Alias: Faxvorwahl (Träger)",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : null,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "fax_t",
+      "type" : "Integer",
+      "comment" : "Alias: Fax (Träger)",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : null,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "gem_schl",
+      "type" : "Integer",
+      "comment" : "Alias: Gemeindeschluessel",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : null,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    }
+  ]
+}

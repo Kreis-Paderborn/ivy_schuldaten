@@ -1,0 +1,274 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/form/12.0.6/form.json",
+  "id" : "b62d1a03-4167-4a56-b268-5b66e84531ad",
+  "components" : [ {
+    "cid" : "fieldset20",
+    "type" : "Fieldset",
+    "config" : {
+      "components" : [ {
+        "cid" : "layout1",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "datatable2",
+            "type" : "DataTable",
+            "config" : {
+              "components" : [ {
+                "cid" : "datatablecolumn3",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "anrede",
+                  "value" : "anrede",
+                  "sortable" : true,
+                  "filterable" : true
+                }
+              }, {
+                "cid" : "datatablecolumn11",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "titel",
+                  "value" : "titel",
+                  "sortable" : true,
+                  "filterable" : true
+                }
+              }, {
+                "cid" : "datatablecolumn12",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "vorname",
+                  "value" : "vorname",
+                  "sortable" : true,
+                  "filterable" : true
+                }
+              }, {
+                "cid" : "datatablecolumn8",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "nachname",
+                  "value" : "nachname",
+                  "sortable" : true,
+                  "filterable" : true
+                }
+              }, {
+                "cid" : "datatablecolumn6",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "e_mail_a",
+                  "value" : "e_mail_a",
+                  "sortable" : true,
+                  "filterable" : true
+                }
+              }, {
+                "cid" : "datatablecolumn14",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "vorw_tel_d",
+                  "value" : "vorw_tel_d",
+                  "sortable" : true,
+                  "filterable" : true
+                }
+              }, {
+                "cid" : "datatablecolumn9",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "tel_dienst",
+                  "value" : "tel_dienst",
+                  "sortable" : true,
+                  "filterable" : true
+                }
+              }, {
+                "cid" : "datatablecolumn16",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "Actions",
+                  "components" : [ {
+                    "cid" : "button17",
+                    "type" : "Button",
+                    "config" : {
+                      "action" : "#{logic.selectContactPerson((row.ansp_id))}",
+                      "variant" : "SUCCESS",
+                      "style" : "OUTLINED",
+                      "icon" : "si si-check-circle-1"
+                    }
+                  }, {
+                    "cid" : "button22",
+                    "type" : "Button",
+                    "config" : {
+                      "action" : "editRow",
+                      "type" : "EDIT",
+                      "icon" : "pi pi-pencil"
+                    }
+                  }, {
+                    "cid" : "button23",
+                    "type" : "Button",
+                    "config" : {
+                      "action" : "deleteRow",
+                      "variant" : "DANGER",
+                      "type" : "DELETE",
+                      "icon" : "pi pi-trash",
+                      "confirmDialog" : true,
+                      "confirmHeader" : "Delete Confirmation",
+                      "confirmMessage" : "Are you sure you want to delete row: #{row}?",
+                      "confirmOkValue" : "Yes",
+                      "confirmCancelValue" : "No"
+                    }
+                  } ],
+                  "asActionColumn" : true
+                }
+              } ],
+              "value" : "#{data.uiCpList}",
+              "paginator" : true,
+              "maxRows" : "10",
+              "isEditable" : true,
+              "editDialogId" : "dialog21",
+              "addButton" : true
+            }
+          } ],
+          "type" : "FLEX",
+          "justifyContent" : "END"
+        }
+      }, {
+        "cid" : "layout70",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "button69",
+            "type" : "Button",
+            "config" : {
+              "name" : "Abbrechen",
+              "action" : "#{logic.close}",
+              "style" : "OUTLINED"
+            }
+          }, {
+            "cid" : "button63",
+            "type" : "Button",
+            "config" : {
+              "name" : "Ansprechperson übernehmen",
+              "action" : "#{logic.close}",
+              "variant" : "SUCCESS",
+              "style" : "OUTLINED",
+              "icon" : "si si-keyboard-arrow-return"
+            }
+          } ]
+        }
+      } ],
+      "legend" : "Übersicht Ansprechpersonen"
+    }
+  }, {
+    "cid" : "dialog21",
+    "type" : "Dialog",
+    "config" : {
+      "components" : [ {
+        "cid" : "input24",
+        "type" : "Input",
+        "config" : {
+          "label" : "Anrede",
+          "value" : "#{currentRow.anrede}"
+        }
+      }, {
+        "cid" : "input32",
+        "type" : "Input",
+        "config" : {
+          "label" : "Titel",
+          "value" : "#{currentRow.titel}"
+        }
+      }, {
+        "cid" : "input33",
+        "type" : "Input",
+        "config" : {
+          "label" : "Vorname",
+          "value" : "#{currentRow.vorname}"
+        }
+      }, {
+        "cid" : "input29",
+        "type" : "Input",
+        "config" : {
+          "label" : "Nachname",
+          "value" : "#{currentRow.nachname}"
+        }
+      }, {
+        "cid" : "input27",
+        "type" : "Input",
+        "config" : {
+          "label" : "E_mail",
+          "value" : "#{currentRow.e_mail_a}"
+        }
+      }, {
+        "cid" : "layout39",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "input34",
+            "type" : "Input",
+            "config" : {
+              "label" : "Vorwahl Mobil Privat",
+              "value" : "#{currentRow.vorw_mob_p}",
+              "type" : "NUMBER"
+            }
+          }, {
+            "cid" : "input28",
+            "type" : "Input",
+            "config" : {
+              "label" : "Mobil Privat",
+              "value" : "#{currentRow.mobil_priv}",
+              "type" : "NUMBER"
+            }
+          } ]
+        }
+      }, {
+        "cid" : "layout38",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "input35",
+            "type" : "Input",
+            "config" : {
+              "label" : "Vorwahl Telefon Dienstlich",
+              "value" : "#{currentRow.vorw_tel_d}",
+              "type" : "NUMBER"
+            }
+          }, {
+            "cid" : "input30",
+            "type" : "Input",
+            "config" : {
+              "label" : "Telefon Dienstlich",
+              "value" : "#{currentRow.tel_dienst}",
+              "type" : "NUMBER"
+            }
+          } ]
+        }
+      }, {
+        "cid" : "layout37",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "input36",
+            "type" : "Input",
+            "config" : {
+              "label" : "Vorwahl Telefon Privat",
+              "value" : "#{currentRow.vorw_tel_p}",
+              "type" : "NUMBER"
+            }
+          }, {
+            "cid" : "input31",
+            "type" : "Input",
+            "config" : {
+              "label" : "Telefon Privat",
+              "value" : "#{currentRow.tel_priv}",
+              "type" : "NUMBER"
+            }
+          } ]
+        }
+      }, {
+        "cid" : "input26",
+        "type" : "Input",
+        "config" : {
+          "label" : "Bemerkung",
+          "value" : "#{currentRow.bemerku_a}"
+        }
+      } ],
+      "header" : "Edit Row",
+      "linkedComponent" : "datatable2"
+    }
+  } ]
+}

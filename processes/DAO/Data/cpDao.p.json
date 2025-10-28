@@ -1,0 +1,885 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/12.0.0/process.json",
+  "id" : "1987E447F63C719D",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "DAO.Data.cpDaoData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "bulkAdd(ContactPersonList)",
+      "config" : {
+        "signature" : "bulkAdd",
+        "input" : {
+          "params" : [
+            { "name" : "daoCpList", "type" : "List<modell.data.ContactPerson>", "desc" : "" }
+          ],
+          "map" : {
+            "out.daoCpList" : "param.daoCpList"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "daoCpList", "type" : "List<modell.data.ContactPerson>", "desc" : "" }
+          ],
+          "map" : {
+            "result.daoCpList" : "in.daoCpList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 88, "y" : 952 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 488, "y" : 952 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "name" : "bulkAdd",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.data.ContactPerson;",
+            "",
+            "for (ContactPerson cp : in.daoCpList) {",
+            "  ivy.persistence.PM.merge(cp);",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 264, "y" : 952 },
+        "description" : "Delete all entries in db-table an input from parameter"
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "CallSubStart",
+      "name" : "save(ContactPerson)",
+      "config" : {
+        "signature" : "save",
+        "input" : {
+          "params" : [
+            { "name" : "daoCp", "type" : "modell.data.ContactPerson", "desc" : "" }
+          ],
+          "map" : {
+            "out.daoCp" : "param.daoCp"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "daoCp", "type" : "modell.data.ContactPerson", "desc" : "" }
+          ],
+          "map" : {
+            "result.daoCp" : "in.daoCp"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 88, "y" : 608 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "Script",
+      "name" : "save",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.data.ContactPerson;",
+            "in.daoCp = ivy.persistence.PM.merge(in.daoCp) as ContactPerson;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 264, "y" : 608 }
+      },
+      "connect" : [
+        { "id" : "f8", "to" : "f7", "color" : "default" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 488, "y" : 608 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f10",
+      "type" : "CallSubStart",
+      "name" : "getAll()",
+      "config" : {
+        "signature" : "getAll",
+        "result" : {
+          "params" : [
+            { "name" : "daoCpList", "type" : "List<modell.data.ContactPerson>", "desc" : "" }
+          ],
+          "map" : {
+            "result.daoCpList" : "in.daoCpList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 88, "y" : 736 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "Script",
+      "name" : "getAll",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.data.ContactPerson;",
+            "in.daoCpList = ",
+            "ivy.persistence.PM.findAll(ContactPerson.class);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 264, "y" : 736 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f12", "color" : "default" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 488, "y" : 736 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f15",
+      "type" : "CallSubStart",
+      "name" : "deleteAll()",
+      "config" : {
+        "signature" : "deleteAll"
+      },
+      "visual" : {
+        "at" : { "x" : 88, "y" : 848 }
+      },
+      "connect" : [
+        { "id" : "f18", "to" : "f16" }
+      ]
+    }, {
+      "id" : "f16",
+      "type" : "Script",
+      "name" : "deleteAll",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.data.ContactPerson;",
+            "String query = \"delete from ContactPerson cp\";",
+            "ivy.persistence.PM.createQuery(query).executeUpdate();"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 264, "y" : 848 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f17", "color" : "default" }
+      ]
+    }, {
+      "id" : "f17",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 488, "y" : 848 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f20",
+      "type" : "CallSubStart",
+      "name" : "getByAnsprechID(String)",
+      "config" : {
+        "signature" : "getByAnsprechID",
+        "input" : {
+          "params" : [
+            { "name" : "daoAnsprechID", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.daoAnsprechID" : "param.daoAnsprechID"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "daoCp", "type" : "modell.data.ContactPerson", "desc" : "" }
+          ],
+          "map" : {
+            "result.daoCp" : "in.daoCp"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 88, "y" : 88 }
+      },
+      "connect" : [
+        { "id" : "f23", "to" : "f21" }
+      ]
+    }, {
+      "id" : "f21",
+      "type" : "Script",
+      "name" : "getByAnsprechID",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.data.ContactPerson;",
+            "import ch.ivyteam.ivy.bpm.error.BpmError;",
+            "",
+            "String query = \"select cp from modell.data.ContactPerson cp where cp.ansp_id = :ansp_id\";",
+            "List results = ivy.persistence.PM.createQuery(query).setParameter(\"ansp_id\", in.daoAnsprechID).getResults();",
+            "",
+            "if (!results.isEmpty()) {",
+            "  in.daoCp = results.get(0) as ContactPerson;",
+            "} else {",
+            "  BpmError.create(\"custom:dao:cp:get:by\").throwError();",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 312, "y" : 88 },
+        "size" : { "width" : 184, "height" : 62 }
+      },
+      "boundaries" : [ {
+          "id" : "f42",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "String msg = \"Beim Zugriff auf die Ansprechpersonen über die ID: '\" + in.daoAnsprechID+ \"' ist ein unkannter Fehler aufgetreten.\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", error.stackTrace.toString())",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 380, "y" : 129 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f46", "to" : "f43", "via" : [ { "x" : 384, "y" : 192 } ] }
+          ]
+        }, {
+          "id" : "f41",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "custom:dao:cp:get:by",
+          "config" : {
+            "errorCode" : "custom:dao:cp:get:by",
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "String msg = \"Beim Zugriff auf die Ansprechpersonen über die ID: '\" + in.daoAnsprechID+ \"' wurde kein Objekt in der Datenbank gefunden.\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"httpCode\", 404)",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 308, "y" : 129 },
+            "labelOffset" : { "x" : -55, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f44", "to" : "f43", "via" : [ { "x" : 312, "y" : 192 } ] }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f24", "to" : "f22" }
+      ]
+    }, {
+      "id" : "f22",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 1048, "y" : 88 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f25",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 1256, "y" : 320 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f26",
+      "type" : "Script",
+      "name" : "deleteByAnsprechID",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.data.ContactPerson;",
+            "// Beispiel falsche query",
+            "if (in.daoAnsprechID == \"2\") {",
+            "  String query = \"___XXX____ delete from modell.data.ContactPerson cp where cp.ansp_id = :ansp_id\";",
+            "  ivy.persistence.PM.createQuery(query).setParameter(\"ansp_id\", in.daoAnsprechID).executeUpdate();",
+            "} ",
+            "",
+            "// Beispiel syntax-fehler",
+            "else if (in.daoAnsprechID == \"3\") {",
+            "    String query = \"delete from modell.data.ContactPerson cp where cp.ansp_id = :ansp_id\";",
+            "  ivy.persistence.PM.createQuery(query).setParameter(\"ansp_id\", in.daoAnsprechID).executeUpdate();",
+            "} ",
+            "",
+            "// Normalfall",
+            "else {",
+            "  String query = \"delete from modell.data.ContactPerson cp where cp.ansp_id = :ansp_id\";",
+            "  ivy.persistence.PM.createQuery(query).setParameter(\"ansp_id\", in.daoAnsprechID).executeUpdate();",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1112, "y" : 320 },
+        "size" : { "width" : 184, "height" : 62 }
+      },
+      "boundaries" : [ {
+          "id" : "f36",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Löschen einer Ansprechperson ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseList(error).toString())",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 1164, "y" : 361 },
+            "labelOffset" : { "x" : -31, "y" : 9 }
+          },
+          "connect" : [
+            { "id" : "f38", "to" : "f37", "via" : [ { "x" : 1164, "y" : 464 } ] }
+          ]
+        }, {
+          "id" : "f39",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "ivy:error:persistence",
+          "config" : {
+            "errorCode" : "ivy:error:persistence",
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Löschen einer Ansprechperson ist ein Datenbank-Zugriffsfehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseList(error).toString())",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 1108, "y" : 361 },
+            "labelOffset" : { "x" : 41, "y" : 49 }
+          },
+          "connect" : [
+            { "id" : "f40", "to" : "f37", "via" : [ { "x" : 1108, "y" : 464 } ] }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f29", "to" : "f25", "color" : "default" }
+      ]
+    }, {
+      "id" : "f27",
+      "type" : "CallSubStart",
+      "name" : "deleteByAnsprechID(String)",
+      "config" : {
+        "signature" : "deleteByAnsprechID",
+        "input" : {
+          "params" : [
+            { "name" : "daoAnsprechID", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.daoAnsprechID" : "param.daoAnsprechID"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "daoCp", "type" : "modell.data.ContactPerson", "desc" : "" }
+          ],
+          "map" : {
+            "result.daoCp" : "in.daoCp"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 88, "y" : 320 }
+      },
+      "connect" : [
+        { "id" : "f28", "to" : "f33" }
+      ]
+    }, {
+      "id" : "f37",
+      "type" : "ErrorEnd",
+      "name" : "Re-Throw in.daoError",
+      "config" : {
+        "throws" : {
+          "error" : "",
+          "cause" : "in.daoError"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1256, "y" : 464 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f43",
+      "type" : "ErrorEnd",
+      "name" : "Re-Throw in.daoError",
+      "config" : {
+        "throws" : {
+          "error" : "",
+          "cause" : "in.daoError"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1048, "y" : 192 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f33",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetBy ContactPerson",
+      "config" : {
+        "processCall" : "DAO/Data/cpDao:getByAnsprechID(String)",
+        "call" : {
+          "map" : {
+            "param.daoAnsprechID" : "in.daoAnsprechID"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.daoCp" : "result.daoCp"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 240, "y" : 320 }
+      },
+      "boundaries" : [ {
+          "id" : "f47",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "custom:dao:cp:get:by",
+          "config" : {
+            "errorCode" : "custom:dao:cp:get:by",
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "String msg = \"Beim Löschen einer Ansprechpersonen über die ID: '\" + in.daoAnsprechID+ \"' wurde kein Objekt in der Datenbank gefunden.\";",
+                "",
+                "error.setAttribute(\"summary\", msg);",
+                "out.daoError = BpmError.create(error)",
+                "    //.withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"httpCode\", 404)",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 208, "y" : 362 },
+            "labelOffset" : { "x" : -55, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f31", "to" : "f37", "via" : [ { "x" : 208, "y" : 464 } ] }
+          ]
+        }, {
+          "id" : "f35",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "String msg = \"Beim Löschen einer Ansprechpersonen über die ID: '\" + in.daoAnsprechID+ \"' ist ein unkannter Fehler aufgetreten.\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", error.stackTrace.toString())",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 272, "y" : 362 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f45", "to" : "f37", "via" : [ { "x" : 272, "y" : 464 } ] }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f30", "to" : "f32" }
+      ]
+    }, {
+      "id" : "f32",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetBy SchoolBoard_ContactPerson",
+      "config" : {
+        "processCall" : "DAO/Join/sbcpDao:getByContactPerson(modell.data.ContactPerson)",
+        "call" : {
+          "map" : {
+            "param.daoCp" : "in.daoCp"
+          }
+        },
+        "output" : {
+          "code" : [
+            "import ch.ivyteam.ivy.bpm.error.BpmError;",
+            "out.daoSbcpList = result.daoSbcpList;",
+            "",
+            "if (out.daoSbcpList.size() > 0) {",
+            "  BpmError.create(\"custom:dao:cp:delete:by:inuse\").throwError();",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 320 },
+        "size" : { "width" : 192, "height" : 62 }
+      },
+      "boundaries" : [ {
+          "id" : "f48",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "custom:dao:sbcp:get:by",
+          "config" : {
+            "errorCode" : "custom:dao:sbcp:get:by"
+          },
+          "visual" : {
+            "at" : { "x" : 576, "y" : 361 },
+            "labelOffset" : { "x" : 25, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f34", "to" : "f54", "via" : [ { "x" : 576, "y" : 320 } ] }
+          ]
+        }, {
+          "id" : "f50",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "custom:dao:cp:delete:by:inuse",
+          "config" : {
+            "errorCode" : "custom:dao:cp:delete:by:inuse",
+            "output" : {
+              "code" : [
+                "import modell.join.SchoolBoard_ContactPerson;",
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "",
+                "int size = in.daoSbcpList.size();",
+                "String msg = \"Die Ansprechpersonen (id:\" + in.daoAnsprechID+ \") wird bei einem Schulträger als Ansprechperson verwendet.\";",
+                "String msgPlural = \"Die Ansprechpersonen (id:\" + in.daoAnsprechID+ \") wird bei \"+size+\" Schulträgern als Ansprechperson verwendet.\";",
+                "if (size > 1) {msg = msgPlural;}",
+                "",
+                "String cpName = in.daoCp.anrede + \" \" + in.daoCp.nachname;",
+                "String sbName = \"\";",
+                "for(SchoolBoard_ContactPerson sbcp : in.daoSbcpList) {",
+                "    sbName += \"'\" + sbcp.traeger_nr.kurzbez + \"' und \";",
+                "}",
+                "String details = cpName + \" ist als Ansprechpartner für den Schulträger \" + sbName.substring(0,sbName.length()-5)  + \" eingetragen. Ändern Sie diese Zuordnung und versuchen Sie erneut diese Ansprechperson zu löschen.\";",
+                "String detailsPlural = cpName + \" ist als Ansprechpartner für die \"+size +\" Schulträger \" + sbName.substring(0,sbName.length()-5) + \" eingetragen. Ändern Sie diese Zuordnungen und versuchen Sie erneut diese Ansprechperson zu löschen.\";",
+                "if (size > 1) {details = detailsPlural;}",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", details)",
+                "    .withAttribute(\"httpCode\", 400)",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 408, "y" : 361 },
+            "labelOffset" : { "x" : -31, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f52", "to" : "f37", "via" : [ { "x" : 408, "y" : 464 } ] }
+          ]
+        }, {
+          "id" : "f51",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Überpürfen, ob die Ansprechperson verknüpft ist, ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseList(error).toString())",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 480, "y" : 361 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f53", "to" : "f37", "via" : [ { "x" : 480, "y" : 464 } ] }
+          ]
+        } ]
+    }, {
+      "id" : "f54",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetBy aacp",
+      "config" : {
+        "processCall" : "DAO/Join/aacpDao:getByContactPerson(modell.data.ContactPerson)",
+        "call" : {
+          "map" : {
+            "param.daoCp" : "in.daoCp"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.daoAacpList" : "result.daoAacpList"
+          },
+          "code" : [
+            "import ch.ivyteam.ivy.bpm.error.BpmError;",
+            "",
+            "if (out.daoAacpList.size() > 0) {",
+            "  BpmError.create(\"custom:dao:cp:delete:by:inuse\").throwError();",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 704, "y" : 320 },
+        "size" : { "width" : 144, "height" : 62 }
+      },
+      "boundaries" : [ {
+          "id" : "f58",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "custom:dao:sbcp:get:by",
+          "config" : {
+            "errorCode" : "custom:dao:sbcp:get:by"
+          },
+          "visual" : {
+            "at" : { "x" : 776, "y" : 361 },
+            "labelOffset" : { "x" : 49, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f49", "to" : "f56", "via" : [ { "x" : 776, "y" : 321 } ] }
+          ]
+        }, {
+          "id" : "f55",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Überpürfen, ob die Ansprechperson verknüpft ist, ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseList(error).toString())",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 712, "y" : 361 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f59", "to" : "f37", "via" : [ { "x" : 712, "y" : 464 } ] }
+          ]
+        }, {
+          "id" : "f57",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "custom:dao:cp:delete:by:inuse",
+          "config" : {
+            "errorCode" : "custom:dao:cp:delete:by:inuse",
+            "output" : {
+              "code" : [
+                "import modell.join.AddressAddition_ContactPerson;",
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "",
+                "int size = in.daoSbcpList.size();",
+                "String msg = \"Die Ansprechpersonen (id:\" + in.daoAnsprechID+ \") wird bei einem Schulstandort als Ansprechperson verwendet.\";",
+                "String msgPlural = \"Die Ansprechpersonen (id:\" + in.daoAnsprechID+ \") wird bei \"+size+\" Schulstandort als Ansprechperson verwendet.\";",
+                "if (size > 1) {msg = msgPlural;}",
+                "",
+                "String cpName = in.daoCp.anrede + \" \" + in.daoCp.nachname;",
+                "String aaName = \"\";",
+                "for(AddressAddition_ContactPerson aacp : in.daoAacpList) {",
+                "    aaName += \"'\" + aacp.adress_id.adres_schl + \"' und \";",
+                "}",
+                "String details = cpName + \" ist als Ansprechpartner für den Schulstandort \" + aaName.substring(0,aaName.length()-5)  + \" eingetragen. Ändern Sie diese Zuordnung und versuchen Sie erneut diese Ansprechperson zu löschen.\";",
+                "String detailsPlural = cpName + \" ist als Ansprechpartner für die \"+size +\" Schulstandort \" + aaName.substring(0,aaName.length()-5) + \" eingetragen. Ändern Sie diese Zuordnungen und versuchen Sie erneut diese Ansprechperson zu löschen.\";",
+                "if (size > 1) {details = detailsPlural;}",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", details)",
+                "    .withAttribute(\"httpCode\", 400)",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 662, "y" : 361 },
+            "labelOffset" : { "x" : 41, "y" : 57 }
+          },
+          "connect" : [
+            { "id" : "f62", "to" : "f37", "via" : [ { "x" : 662, "y" : 464 } ] }
+          ]
+        } ]
+    }, {
+      "id" : "f56",
+      "type" : "SubProcessCall",
+      "name" : "dao Getby aalt",
+      "config" : {
+        "processCall" : "DAO/Join/aaltDao:getByContactPerson(modell.data.ContactPerson)",
+        "call" : {
+          "map" : {
+            "param.daoCp" : "in.daoCp"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.daoAaltList" : "result.daoAaltList"
+          },
+          "code" : [
+            "import ch.ivyteam.ivy.bpm.error.BpmError;",
+            "",
+            "if (out.daoAaltList.size() > 0) {",
+            "  BpmError.create(\"custom:dao:cp:delete:by:inuse\").throwError();",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 896, "y" : 320 },
+        "size" : { "width" : 144, "height" : 62 }
+      },
+      "boundaries" : [ {
+          "id" : "f60",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "custom:dao:sbcp:get:by",
+          "config" : {
+            "errorCode" : "custom:dao:sbcp:get:by"
+          },
+          "visual" : {
+            "at" : { "x" : 968, "y" : 361 },
+            "labelOffset" : { "x" : 65, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f61", "to" : "f26", "via" : [ { "x" : 968, "y" : 320 } ] }
+          ]
+        }, {
+          "id" : "f63",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Überpürfen, ob die Ansprechperson verknüpft ist, ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseList(error).toString())",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 896, "y" : 361 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f65", "to" : "f37", "via" : [ { "x" : 896, "y" : 464 } ] }
+          ]
+        }, {
+          "id" : "f64",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "custom:dao:cp:delete:by:inuse",
+          "config" : {
+            "errorCode" : "custom:dao:cp:delete:by:inuse",
+            "output" : {
+              "code" : [
+                "import modell.join.AddressAddition_LanguageTeacher;",
+                "",
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "",
+                "int size = in.daoSbcpList.size();",
+                "String msg = \"Die Ansprechpersonen (id:\" + in.daoAnsprechID+ \") wird bei einem Schulstandort als Ansprechperson verwendet.\";",
+                "String msgPlural = \"Die Ansprechpersonen (id:\" + in.daoAnsprechID+ \") wird bei \"+size+\" Schulstandort als Ansprechperson verwendet.\";",
+                "if (size > 1) {msg = msgPlural;}",
+                "",
+                "String cpName = in.daoCp.anrede + \" \" + in.daoCp.nachname;",
+                "String aaName = \"\";",
+                "for(AddressAddition_LanguageTeacher aalt : in.daoAacpList) {",
+                "    aaName += \"'\" + aalt.adress_id.adres_schl + \"' und \";",
+                "}",
+                "String details = cpName + \" ist als Ansprechpartner für den Schulstandort \" + aaName.substring(0,aaName.length()-5)  + \" eingetragen. Ändern Sie diese Zuordnung und versuchen Sie erneut diese Ansprechperson zu löschen.\";",
+                "String detailsPlural = cpName + \" ist als Ansprechpartner für die \"+size +\" Schulstandort \" + aaName.substring(0,aaName.length()-5) + \" eingetragen. Ändern Sie diese Zuordnungen und versuchen Sie erneut diese Ansprechperson zu löschen.\";",
+                "if (size > 1) {details = detailsPlural;}",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", details)",
+                "    .withAttribute(\"httpCode\", 400)",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 848, "y" : 361 },
+            "labelOffset" : { "x" : 41, "y" : 57 }
+          },
+          "connect" : [
+            { "id" : "f66", "to" : "f37", "via" : [ { "x" : 848, "y" : 464 } ] }
+          ]
+        } ]
+    } ],
+  "layout" : {
+    "lanes" : [ {
+        "size" : 256,
+        "color" : "get"
+      }, {
+        "offset" : 8,
+        "size" : 280,
+        "color" : "delete"
+      } ],
+    "colors" : {
+      "delete" : "#fb9a93",
+      "get" : "#75caff"
+    }
+  }
+}

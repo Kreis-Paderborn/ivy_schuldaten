@@ -1,0 +1,35 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "SchoolLevel",
+  "namespace" : "modell.data",
+  "isBusinessCaseData" : false,
+  "entity" : {
+    "tableName" : "kr_pb_sd_SchoolLevel"
+  },
+  "fields" : [ {
+    "name" : "stufe_schl",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT", "ID" ],
+    "entity" : {
+      "databaseFieldLength" : "255",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "schulstufe",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "sort_feld",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  } ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "StartsData",
+  "namespace" : "schuldaten",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "smList",
+    "type" : "java.lang.Object"
+  }, {
+    "name" : "addressID",
+    "type" : "String"
+  }, {
+    "name" : "editLocation",
+    "type" : "Boolean"
+  }, {
+    "name" : "editCp",
+    "type" : "Boolean"
+  }, {
+    "name" : "addressFilter",
+    "type" : "DTO.filter.AllSchoolAdressFilterDto"
+  }, {
+    "name" : "ansp_id",
+    "type" : "String"
+  }, {
+    "name" : "dtoACPList",
+    "type" : "List<DTO.EditAddressContactPerson>"
+  } ]
+}

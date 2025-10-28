@@ -1,0 +1,478 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/12.0.0/process.json",
+  "id" : "199051604E058DDD",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "schuldaten.EditSchoolContactPersons.EditSchoolContactPersonsData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(String,String,EditAddressContactPerson>)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "uiAdress_id", "type" : "String", "desc" : "" },
+            { "name" : "ansp_id", "type" : "String", "desc" : "" },
+            { "name" : "eACPList", "type" : "List<DTO.EditAddressContactPerson>", "desc" : "" }
+          ],
+          "map" : {
+            "out.uiAdress_id" : "param.uiAdress_id",
+            "out.uiAnsp_id" : "param.ansp_id",
+            "out.uiEditCpDtoTempList" : "param.eACPList"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "ansp_id", "type" : "String", "desc" : "" },
+            { "name" : "adress_id", "type" : "String", "desc" : "" },
+            { "name" : "eACP", "type" : "List<DTO.EditAddressContactPerson>", "desc" : "" }
+          ],
+          "map" : {
+            "result.ansp_id" : "in.uiAnsp_id",
+            "result.adress_id" : "in.uiAdress_id",
+            "result.eACP" : "in.uiEditCpDtoList"
+          }
+        },
+        "guid" : "198EBB374ED3CFB6"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f34" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 1152, "y" : 64 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "save",
+      "config" : {
+        "guid" : "198EBB374FB3278C",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAdress_id" : "\"\"",
+            "out.uiAnsp_id" : "\"\""
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f22", "to" : "f26" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "SubProcessCall",
+      "name" : "GetAll ContactPersons",
+      "config" : {
+        "processCall" : "DAO/Data/cpDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiCpList" : "result.daoCpList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 384, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f8", "color" : "default" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "SubProcessCall",
+      "name" : "Get All AddressAddition ContactPerson",
+      "config" : {
+        "processCall" : "DAO/Join/aacpDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAaCpList" : "result.daoAaCpList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f10", "color" : "default" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "SubProcessCall",
+      "name" : "Get All AddressAddition LanguageTeachers",
+      "config" : {
+        "processCall" : "DAO/Join/aaltDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAaLtList" : "result.daoAaLtList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 704, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f20", "color" : "default" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "Script",
+      "name" : "Setup DTO",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.join.SchoolBoard_ContactPerson;",
+            "import modell.join.AddressAddition_LanguageTeacher;",
+            "import modell.join.AddressAddition_ContactPerson;",
+            "import modell.data.ContactPerson;",
+            "import DTO.EditAddressContactPerson;",
+            "",
+            "",
+            "",
+            "List<EditAddressContactPerson> eAcpList = new List<EditAddressContactPerson>();",
+            "",
+            "//Hinzufügen der Ansprechpersonen aus ANSP_ZU_ADRESS",
+            "for (AddressAddition_ContactPerson aacp : in.uiAaCpList){",
+            "  if (aacp.adress_id.adress_id == in.uiAdress_id) {",
+            "    EditAddressContactPerson eAcp = new EditAddressContactPerson();",
+            "    eAcp.setRolle(aacp.ansp_rolle);",
+            "    eAcp.setDtoCp(aacp.ansp_id);",
+            "    eAcp.setDtoAaCp(aacp);",
+            "    String zusammenfassung = eAcp.dtoCp.anrede +\" \" + eAcp.dtoCp.vorname + \" \" + eAcp.dtoCp.nachname;",
+            "    eAcp.setDtoCpZusammenfassung(zusammenfassung);",
+            "    eAcpList.add(eAcp);",
+            "    in.uiAaCpDelList.add(aacp);",
+            "  }",
+            "}",
+            "",
+            "// Hinzufügen von Ansprechpersonen der HSU Lehrkräfter",
+            "for (AddressAddition_LanguageTeacher aalt : in.uiAaLtList){",
+            "  if (aalt.adress_id.adress_id == in.uiAdress_id) {",
+            "    EditAddressContactPerson eAcp = new EditAddressContactPerson();",
+            "    eAcp.setRolle(\"HSU-Lehrkraft\");",
+            "    eAcp.setDtoCp(aalt.ansp_id);",
+            "    eAcp.setDtoAaLt(aalt);",
+            "    String zusammenfassung = eAcp.dtoCp.anrede +\" \" + eAcp.dtoCp.vorname +\" \"+ eAcp.dtoCp.nachname;",
+            "    eAcp.setDtoCpZusammenfassung(zusammenfassung);",
+            "    eAcpList.add(eAcp);",
+            "    in.uiAaltDelList.add(aalt);",
+            "  }",
+            "}",
+            "",
+            "for(ContactPerson cp: in.uiCpList){",
+            "  if(cp.ansp_id == in.uiAnsp_id){",
+            "    EditAddressContactPerson eAcp = new EditAddressContactPerson();",
+            "    eAcp.setDtoCp(cp);",
+            "    String zusammenfassung = eAcp.dtoCp.anrede +\" \" + eAcp.dtoCp.vorname +\" \"+ eAcp.dtoCp.nachname;",
+            "    eAcp.setDtoCpZusammenfassung(zusammenfassung);",
+            "    eAcp.setDtoNewElement(true);",
+            "    eAcpList.add(eAcp);",
+            "    break;",
+            "  }",
+            "}",
+            "in.uiEditCpDtoTempList.removeAll(eAcpList);",
+            "for(EditAddressContactPerson eACP : in.uiEditCpDtoTempList){",
+            "  if(eACP.dtoNewElement){",
+            "    eAcpList.add(eACP);",
+            "  }",
+            "}",
+            "in.uiEditCpDtoList = eAcpList;",
+            "",
+            "/*",
+            "// Hinzufügen von Ansprechpersonen der Trägerr",
+            "for (SchoolBoard_ContactPerson sbcp : in.uisbcpList){",
+            "  if (sbcp.adress_id.adress_id == in.uiAdress_id) {",
+            "    EditAddressContactPerson eAcp = new EditAddressContactPerson();",
+            "    eAcp.setRolle(\"Träger\");",
+            "    eAcp.setDtoCp(sbcp.ansp_id);",
+            "    eAcp.setDtosbcp(sbcp);",
+            "    eAcpList.add(eAcp);",
+            "  }",
+            "} */"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1024, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f15",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 288, "y" : 256 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f14",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "editContactPerson(String)",
+      "config" : {
+        "signature" : "editContactPerson",
+        "input" : {
+          "params" : [
+            { "name" : "ansp_id", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.uiAnsp_id" : "param.ansp_id"
+          }
+        },
+        "guid" : "198F4A9D0C5985FA"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 256 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f15" }
+      ]
+    }, {
+      "id" : "f17",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "addContactPerson()",
+      "config" : {
+        "signature" : "addContactPerson",
+        "guid" : "0198F4B4F2837AAF"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 352 },
+        "labelOffset" : { "x" : 11, "y" : 35 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f18" }
+      ]
+    }, {
+      "id" : "f18",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 288, "y" : 352 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f20",
+      "type" : "SubProcessCall",
+      "name" : "Get Refliste CpRollen",
+      "config" : {
+        "processCall" : "DAO/Reflisten/CpRollenDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiRollenReflist" : "result.daoCpRolleList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 864, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f21", "to" : "f12", "color" : "default" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "SubProcessCall",
+      "name" : "Remove AddressAddition ContactPerson",
+      "config" : {
+        "processCall" : "DAO/Join/aacpDao:deleteList(List<modell.join.AddressAddition_ContactPerson>)",
+        "call" : {
+          "map" : {
+            "param.daoAaCpList" : "in.uiAaCpDelList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 384, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f23", "to" : "f24" }
+      ]
+    }, {
+      "id" : "f24",
+      "type" : "SubProcessCall",
+      "name" : "Remove AddressAddition LanguageTeacher",
+      "config" : {
+        "processCall" : "DAO/Join/aaltDao:deleteList(List<modell.join.AddressAddition_LanguageTeacher>)",
+        "call" : {
+          "map" : {
+            "param.daoAaLtList" : "in.uiAaLtDelList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f25", "to" : "f4", "color" : "default" }
+      ]
+    }, {
+      "id" : "f26",
+      "type" : "Script",
+      "name" : "Detect Deleted Contact Person",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import DTO.EditAddressContactPerson;",
+            "for(EditAddressContactPerson eacp : in.uiEditCpDtoList){",
+            "  in.uiAaCpDelList.remove(eacp.dtoAaCp);",
+            "  in.uiAaLtDelList.remove(eacp.dtoAaLt);",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f27", "to" : "f5", "color" : "default" }
+      ]
+    }, {
+      "id" : "f30",
+      "type" : "SubProcessCall",
+      "name" : "Save AddressAddition ContactPerson",
+      "config" : {
+        "processCall" : "DAO/Join/aacpDao:bulkAdd(List<modell.join.AddressAddition_ContactPerson>)",
+        "call" : {
+          "map" : {
+            "param.daoAaCpList" : "in.uiAaCpDelList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 864, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f29", "to" : "f32" }
+      ]
+    }, {
+      "id" : "f32",
+      "type" : "SubProcessCall",
+      "name" : "Save AddressAddition LanguageTeacher",
+      "config" : {
+        "processCall" : "DAO/Join/aaltDao:bulkAdd(List<modell.join.AddressAddition_LanguageTeacher>)",
+        "call" : {
+          "map" : {
+            "param.daoAaLtList" : "in.uiAaLtDelList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1032, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f33", "to" : "f31" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "Script",
+      "name" : "Detect new Contact Persons",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.join.AddressAddition_LanguageTeacher;",
+            "import modell.join.AddressAddition_ContactPerson;",
+            "import DTO.EditAddressContactPerson;",
+            "in.uiAaCpDelList = in.uiAaCpDelList.clear();",
+            "in.uiAaltDelList = in.uiAaltDelList.clear();",
+            "for(EditAddressContactPerson eacp : in.uiEditCpDtoList){",
+            "  if(eacp.dtoAaCp.ansp_rolle != eacp.rolle){",
+            "    eacp.dtoAaCp.ansp_rolle = eacp.rolle;",
+            "  }",
+            "  if(eacp.rolle != \"HSU-Lehrkraft\"){",
+            "    if(eacp.dtoNewElement == true){",
+            "      eacp.dtoAaCp.setAdress_id(in.uiAa);",
+            "      eacp.dtoAaCp.setAnsp_id(eacp.dtoCp);",
+            "    }",
+            "    eacp.dtoAaCp.setAnsp_rolle(eacp.rolle);",
+            "    in.uiAaCpDelList.add(eacp.dtoAaCp);",
+            "  }else if( eacp.rolle == \"HSU-Lehrkraft\"){",
+            "    if(eacp.dtoNewElement == true){",
+            "    eacp.dtoAaLt.setAdress_id(in.uiAa);",
+            "    eacp.dtoAaLt.setAnsp_id(eacp.dtoCp);",
+            "    }",
+            "    in.uiAaLtDelList.add(eacp.dtoAaLt);",
+            "  }",
+            "  ",
+            "",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 704, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f28", "to" : "f30" }
+      ]
+    }, {
+      "id" : "f34",
+      "type" : "SubProcessCall",
+      "name" : "Get AddressAddition",
+      "config" : {
+        "processCall" : "DAO/Data/aaDao:getBy(String)",
+        "call" : {
+          "map" : {
+            "param.adress_id" : "in.uiAdress_id"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAa" : "result.daoAa"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f35", "to" : "f6", "color" : "default" }
+      ]
+    }, {
+      "id" : "f31",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 1152, "y" : 160 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f36",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "1990EBF9C0437E29",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAdress_id" : "\"\"",
+            "out.uiAnsp_id" : "\"\""
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 432 }
+      },
+      "connect" : [
+        { "id" : "f38", "to" : "f37" }
+      ]
+    }, {
+      "id" : "f37",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 288, "y" : 432 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    } ]
+}

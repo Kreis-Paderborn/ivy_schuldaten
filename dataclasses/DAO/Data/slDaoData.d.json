@@ -1,0 +1,19 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "slDaoData",
+  "namespace" : "DAO.Data",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "daoSl",
+    "type" : "modell.data.SchoolLevel"
+  }, {
+    "name" : "daoSlList",
+    "type" : "List<modell.data.SchoolLevel>"
+  }, {
+    "name" : "daoError",
+    "type" : "ch.ivyteam.ivy.bpm.error.BpmError"
+  }, {
+    "name" : "daoStufeSchl",
+    "type" : "String"
+  } ]
+}

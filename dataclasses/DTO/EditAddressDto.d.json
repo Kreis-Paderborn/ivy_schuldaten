@@ -1,0 +1,40 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "EditAddressDto",
+  "namespace" : "DTO",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "art_lang",
+    "type" : "String"
+  }, {
+    "name" : "plz_ort",
+    "type" : "String"
+  }, {
+    "name" : "name",
+    "type" : "String"
+  }, {
+    "name" : "str_hnr",
+    "type" : "String"
+  }, {
+    "name" : "schulform",
+    "type" : "String"
+  }, {
+    "name" : "dtoSa",
+    "type" : "modell.data.SchoolAddress"
+  }, {
+    "name" : "dtoAa",
+    "type" : "modell.data.AddressAddition"
+  }, {
+    "name" : "dtoSm",
+    "type" : "modell.data.SchoolMaster"
+  }, {
+    "name" : "dtoMa",
+    "type" : "modell.data.MasterAddition"
+  }, {
+    "name" : "dtoSlList",
+    "type" : "List<modell.data.SchoolLevel>"
+  }, {
+    "name" : "dtoSmSlList",
+    "type" : "List<modell.join.SchoolMaster_SchoolLevel>"
+  } ]
+}

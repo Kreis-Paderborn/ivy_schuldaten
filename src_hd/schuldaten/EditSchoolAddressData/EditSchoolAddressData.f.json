@@ -1,0 +1,436 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/form/12.0.6/form.json",
+  "id" : "8d5e73a5-a2fd-4c43-aa90-07cd8f660eea",
+  "components" : [ {
+    "cid" : "fieldset52",
+    "type" : "Fieldset",
+    "config" : {
+      "components" : [ {
+        "cid" : "fieldset6",
+        "type" : "Fieldset",
+        "config" : {
+          "components" : [ {
+            "cid" : "input19",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{true}",
+              "label" : "Schulform",
+              "value" : "#{data.uiEditAddressDto.dtoSm.schul_form}"
+            }
+          }, {
+            "cid" : "text18",
+            "type" : "Text",
+            "config" : {
+              "content" : "Schulnummer: #{data.uiEditAddressDto.dtoSm.schul_nr}"
+            }
+          }, {
+            "cid" : "text10",
+            "type" : "Text",
+            "config" : {
+              "content" : "#{data.uiEditAddressDto.dtoSm.schulbez_1} #{data.uiEditAddressDto.dtoSm.schulbez_2} #{data.uiEditAddressDto.dtoSm.schulbez_3}"
+            }
+          }, {
+            "cid" : "input17",
+            "type" : "Input",
+            "config" : {
+              "label" : "Name beim Kreis Paderborn",
+              "value" : "#{data.uiEditAddressDto.dtoMa.name_kurz}"
+            }
+          }, {
+            "cid" : "select32",
+            "type" : "Select",
+            "config" : {
+              "staticItems" : [ {
+                "label" : "Ja",
+                "value" : "Ja"
+              }, {
+                "label" : "Nein",
+                "value" : "Nein"
+              } ],
+              "label" : "Schule des Gemeinamen Lernens",
+              "value" : "#{data.uiEditAddressDto.dtoMa.gem_lernen}"
+            }
+          }, {
+            "cid" : "input30",
+            "type" : "Input",
+            "config" : {
+              "label" : "Bildungsphase",
+              "value" : "#{data.uiEditAddressDto.dtoMa.bild_phase}"
+            }
+          }, {
+            "cid" : "select31",
+            "type" : "Select",
+            "config" : {
+              "staticItems" : [ {
+                "label" : "Ja",
+                "value" : "Ja"
+              }, {
+                "label" : "Nein",
+                "value" : "Nein"
+              } ],
+              "label" : "Praktikumskoordinierung",
+              "value" : "#{data.uiEditAddressDto.dtoMa.praktikum}"
+            }
+          }, {
+            "cid" : "textarea38",
+            "type" : "Textarea",
+            "config" : {
+              "label" : "Bemerkung",
+              "value" : "#{data.uiEditAddressDto.dtoMa.bemerkung}",
+              "rows" : "5"
+            }
+          }, {
+            "cid" : "fieldset47",
+            "type" : "Fieldset",
+            "config" : {
+              "components" : [ {
+                "cid" : "text53",
+                "type" : "Text",
+                "config" : {
+                  "content" : "Schulstufen"
+                }
+              }, {
+                "cid" : "datatable56",
+                "type" : "DataTable",
+                "config" : {
+                  "components" : [ {
+                    "cid" : "datatablecolumn61",
+                    "type" : "DataTableColumn",
+                    "config" : {
+                      "header" : "schulstufe",
+                      "value" : "schulstufe"
+                    }
+                  }, {
+                    "cid" : "datatablecolumn58",
+                    "type" : "DataTableColumn",
+                    "config" : {
+                      "header" : "Actions",
+                      "components" : [ {
+                        "cid" : "button60",
+                        "type" : "Button",
+                        "config" : {
+                          "action" : "deleteRow",
+                          "variant" : "DANGER",
+                          "type" : "DELETE",
+                          "icon" : "pi pi-trash",
+                          "confirmDialog" : true,
+                          "confirmHeader" : "Delete Confirmation",
+                          "confirmMessage" : "Are you sure you want to delete row: #{row}?",
+                          "confirmOkValue" : "Yes",
+                          "confirmCancelValue" : "No"
+                        }
+                      } ],
+                      "asActionColumn" : true
+                    }
+                  } ],
+                  "value" : "#{data.uiEditAddressDto.dtoSlList}",
+                  "maxRows" : "10",
+                  "isEditable" : true,
+                  "editDialogId" : "dialog57",
+                  "addButton" : true
+                }
+              } ],
+              "legend" : "Schulstufen"
+            }
+          } ],
+          "legend" : "Informationen zur Schule",
+          "collapsible" : true
+        }
+      } ],
+      "legend" : "Bearbeitung des Schulstandortes: #{data.uiEditAddressDto.name}"
+    }
+  }, {
+    "cid" : "fieldset20",
+    "type" : "Fieldset",
+    "config" : {
+      "components" : [ {
+        "cid" : "text24",
+        "type" : "Text",
+        "config" : {
+          "visible" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+          "content" : "Hinweis: Dies ist der Hauptstandort der Schule"
+        }
+      }, {
+        "cid" : "text22",
+        "type" : "Text",
+        "config" : {
+          "visible" : "#{data.uiEditAddressDto.dtoSa.art eq 'N'}",
+          "content" : "Hinweis: Dies ist ein Nebenstandort der Schule"
+        }
+      }, {
+        "cid" : "input55",
+        "type" : "Input",
+        "config" : {
+          "disabled" : "true",
+          "label" : "Straße und Hausnummer",
+          "value" : "#{data.uiEditAddressDto.str_hnr}"
+        }
+      }, {
+        "cid" : "input54",
+        "type" : "Input",
+        "config" : {
+          "disabled" : "true",
+          "label" : "PLZ und Ort",
+          "value" : "#{data.uiEditAddressDto.plz_ort}"
+        }
+      }, {
+        "cid" : "layout64",
+        "type" : "Layout",
+        "config" : {
+          "visible" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+          "components" : [ {
+            "cid" : "input65",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+              "label" : "Telefon Vorwahl",
+              "value" : "#{data.uiEditAddressDto.dtoSm.tel_vorw_s}",
+              "decimalPlaces" : "-1",
+              "symbolPosition" : "p"
+            }
+          }, {
+            "cid" : "input66",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+              "label" : "Telefonnummer",
+              "value" : "#{data.uiEditAddressDto.dtoSm.telefon_s}"
+            }
+          }, {
+            "cid" : "input67",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+              "label" : "Fax Vorwahl",
+              "value" : "#{data.uiEditAddressDto.dtoSm.fax_vorw_s}",
+              "decimalPlaces" : "-1",
+              "symbolPosition" : "p"
+            }
+          }, {
+            "cid" : "input68",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+              "label" : "Faxnummer",
+              "value" : "#{data.uiEditAddressDto.dtoSm.fax_s}",
+              "decimalPlaces" : "-1",
+              "symbolPosition" : "p"
+            }
+          } ]
+        }
+      }, {
+        "cid" : "layout34",
+        "type" : "Layout",
+        "config" : {
+          "visible" : "#{data.uiEditAddressDto.dtoSa.art eq 'N'}",
+          "components" : [ {
+            "cid" : "input35",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+              "label" : "Telefon Vorwahl",
+              "value" : "#{data.uiEditAddressDto.dtoAa.tel_vorw_s}",
+              "decimalPlaces" : "-1",
+              "symbolPosition" : "p"
+            }
+          }, {
+            "cid" : "input36",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+              "label" : "Telefonnummer",
+              "value" : "#{data.uiEditAddressDto.dtoAa.telefon_s}"
+            }
+          }, {
+            "cid" : "input37",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+              "label" : "Fax Vorwahl",
+              "value" : "#{data.uiEditAddressDto.dtoAa.fax_vorw_s}",
+              "decimalPlaces" : "-1",
+              "symbolPosition" : "p"
+            }
+          }, {
+            "cid" : "input25",
+            "type" : "Input",
+            "config" : {
+              "disabled" : "#{data.uiEditAddressDto.dtoSa.art eq 'H'}",
+              "label" : "Faxnummer",
+              "value" : "#{data.uiEditAddressDto.dtoAa.fax_s}",
+              "decimalPlaces" : "-1",
+              "symbolPosition" : "p"
+            }
+          } ]
+        }
+      }, {
+        "cid" : "input92",
+        "type" : "Input",
+        "config" : {
+          "visible" : "#{not empty data.uiEditAddressDto.dtoAa.e_mail_s}",
+          "label" : "Alternative E-Mail",
+          "value" : "#{data.uiEditAddressDto.dtoAa.e_mail_s}"
+        }
+      }, {
+        "cid" : "input27",
+        "type" : "Input",
+        "config" : {
+          "visible" : "#{empty data.uiEditAddressDto.dtoAa.e_mail_s}",
+          "label" : "Alternative E-Mail",
+          "value" : "#{data.uiEditAddressDto.dtoMa.e_mail_s}"
+        }
+      } ],
+      "legend" : "Standorte",
+      "collapsible" : true
+    }
+  }, {
+    "cid" : "dialog57",
+    "type" : "Dialog",
+    "config" : {
+      "components" : [ {
+        "cid" : "select62",
+        "type" : "Select",
+        "config" : {
+          "dynamicItemsList" : "#{data.uiSlList}",
+          "dynamicItemsLabel" : "#{item.schulstufe}",
+          "label" : "Select",
+          "value" : "#{currentRow}"
+        }
+      } ],
+      "header" : "Edit Row",
+      "linkedComponent" : "datatable56"
+    }
+  }, {
+    "cid" : "panel91",
+    "type" : "Panel",
+    "config" : {
+      "components" : [ {
+        "cid" : "layout80",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "layout75",
+            "type" : "Layout",
+            "config" : {
+              "lgSpan" : "4",
+              "alignSelf" : "CENTER",
+              "components" : [ {
+                "cid" : "text72",
+                "type" : "Text",
+                "config" : {
+                  "content" : "Haupt-/ Nebenstandort"
+                }
+              }, {
+                "cid" : "text74",
+                "type" : "Text",
+                "config" : {
+                  "content" : "#{data.uiEditAddressDto.art_lang}"
+                }
+              }, {
+                "cid" : "text78",
+                "type" : "Text",
+                "config" : {
+                  "content" : "Straße und Hausnummer"
+                }
+              }, {
+                "cid" : "text79",
+                "type" : "Text",
+                "config" : {
+                  "content" : "#{data.uiEditAddressDto.str_hnr}"
+                }
+              }, {
+                "cid" : "text76",
+                "type" : "Text",
+                "config" : {
+                  "content" : "PLZ und Ort"
+                }
+              }, {
+                "cid" : "text77",
+                "type" : "Text",
+                "config" : {
+                  "content" : "#{data.uiEditAddressDto.plz_ort}"
+                }
+              } ]
+            }
+          }, {
+            "cid" : "text90",
+            "type" : "Text",
+            "config" : {
+              "lgSpan" : "2"
+            }
+          }, {
+            "cid" : "layout83",
+            "type" : "Layout",
+            "config" : {
+              "lgSpan" : "4",
+              "alignSelf" : "CENTER",
+              "components" : [ {
+                "cid" : "text84",
+                "type" : "Text",
+                "config" : {
+                  "content" : "Haupt-/ Nebenstandort"
+                }
+              }, {
+                "cid" : "text85",
+                "type" : "Text",
+                "config" : {
+                  "content" : "#{data.uiEditAddressDto.art_lang}"
+                }
+              }, {
+                "cid" : "text86",
+                "type" : "Text",
+                "config" : {
+                  "content" : "Straße und Hausnummer"
+                }
+              }, {
+                "cid" : "text87",
+                "type" : "Text",
+                "config" : {
+                  "content" : "#{data.uiEditAddressDto.str_hnr}"
+                }
+              }, {
+                "cid" : "text88",
+                "type" : "Text",
+                "config" : {
+                  "content" : "PLZ und Ort"
+                }
+              }, {
+                "cid" : "text89",
+                "type" : "Text",
+                "config" : {
+                  "content" : "#{data.uiEditAddressDto.plz_ort}"
+                }
+              } ]
+            }
+          } ],
+          "gridVariant" : "FREE"
+        }
+      } ],
+      "title" : "Alternative Darstellung",
+      "collapsible" : true,
+      "collapsed" : true
+    }
+  }, {
+    "cid" : "layout70",
+    "type" : "Layout",
+    "config" : {
+      "components" : [ {
+        "cid" : "button69",
+        "type" : "Button",
+        "config" : {
+          "name" : "Abbrechen",
+          "action" : "#{logic.close}",
+          "style" : "OUTLINED"
+        }
+      }, {
+        "cid" : "button63",
+        "type" : "Button",
+        "config" : {
+          "name" : "Speichern",
+          "action" : "#{logic.saveAndClose}",
+          "icon" : "si si-floppy-disk"
+        }
+      } ]
+    }
+  } ]
+}

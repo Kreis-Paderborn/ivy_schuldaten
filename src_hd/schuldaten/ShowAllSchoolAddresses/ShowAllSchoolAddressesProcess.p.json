@@ -1,0 +1,870 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/12.0.0/process.json",
+  "id" : "198E7CD9806C8027",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "schuldaten.ShowAllSchoolAddresses.ShowAllSchoolAddressesData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(AllSchoolAdressFilterDto)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "addressFilter", "type" : "DTO.filter.AllSchoolAdressFilterDto", "desc" : "" }
+          ],
+          "map" : {
+            "out.filterOptions" : "param.addressFilter"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "editLocation", "type" : "Boolean", "desc" : "" },
+            { "name" : "addressID", "type" : "String", "desc" : "" },
+            { "name" : "editCp", "type" : "Boolean", "desc" : "" },
+            { "name" : "addressFilter", "type" : "DTO.filter.AllSchoolAdressFilterDto", "desc" : "" }
+          ],
+          "map" : {
+            "result.editLocation" : "in.editLocation",
+            "result.addressID" : "in.addressID",
+            "result.editCp" : "in.editCp",
+            "result.addressFilter" : "in.filterOptions"
+          }
+        },
+        "guid" : "198E7CF091A6FF82"
+      },
+      "visual" : {
+        "at" : { "x" : 64, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll SchoolMasters",
+      "config" : {
+        "processCall" : "DAO/Data/smDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiSmList" : "result.daoSmList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f13", "color" : "default" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 272, "y" : 792 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f13",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll MasterAdditions",
+      "config" : {
+        "processCall" : "DAO/Data/maDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiMaList" : "result.daoMaList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 392, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f15", "color" : "default" }
+      ]
+    }, {
+      "id" : "f15",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll SchoolAddresses",
+      "config" : {
+        "processCall" : "DAO/Data/saDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiSaList" : "result.daoSaList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 552, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f8", "to" : "f9" }
+      ]
+    }, {
+      "id" : "f17",
+      "type" : "Script",
+      "name" : "Combine loaded data",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.join.SchoolMaster_SchoolLevel;",
+            "import modell.data.SchoolLevel;",
+            "import DTO.EditAddressDto;",
+            "import modell.data.SchoolMaster;",
+            "import modell.data.MasterAddition;",
+            "import modell.data.SchoolAddress;",
+            "import modell.data.AddressAddition;",
+            "",
+            "List<EditAddressDto> dtoAddressList = new List<EditAddressDto>();",
+            "for (SchoolAddress sa : in.uiSaList) {",
+            "  EditAddressDto addressDto = new EditAddressDto();",
+            "  addressDto.dtoSa = sa;",
+            "",
+            "  for (AddressAddition aa : in.uiAaList) {",
+            "    if (aa.adress_id == sa.adress_id) {",
+            "      addressDto.dtoAa = aa;",
+            "    }",
+            "  }",
+            "",
+            "  for (SchoolMaster sm : in.uiSmList) {",
+            "    if (sm.schul_nr == sa.schul_nr) {",
+            "      addressDto.dtoSm = sm;",
+            "    }",
+            "  }",
+            "",
+            "  for (MasterAddition ma : in.uiMaList) {",
+            "    if (ma.schul_nr == sa.schul_nr) {",
+            "      addressDto.dtoMa = ma;",
+            "    }",
+            "  }",
+            "",
+            "  // Einzelwerte zusammensetzen",
+            "  addressDto.name = addressDto.dtoMa.name_kurz;",
+            "  if (addressDto.dtoSa.art == \"H\") {",
+            "    addressDto.art_lang = \"Hauptstandort\";",
+            "  } else {",
+            "    addressDto.art_lang = \"Nebenstandort\";",
+            "  }",
+            "  addressDto.schulform = addressDto.dtoSm.schul_form;",
+            "  addressDto.str_hnr = addressDto.dtoSa.strasse;",
+            "  addressDto.plz_ort = addressDto.dtoSa.plz.toString() + \" \" + addressDto.dtoSa.ort;",
+            "",
+            "",
+            "  dtoAddressList.add(addressDto);",
+            "}",
+            "",
+            "out.uiEditAddressDtoListAll = dtoAddressList;",
+            "out.uiEditAddressDtoListFiltered = dtoAddressList;",
+            "out.listFilterSize = dtoAddressList.size();"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 904, "y" : 112 },
+        "size" : { "width" : 120, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f41", "to" : "f18" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 1232, "y" : 224 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f9",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll AddressAdditions",
+      "config" : {
+        "processCall" : "DAO/Data/aaDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAaList" : "result.daoAaList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 720, "y" : 112 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f17", "color" : "default" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "HtmlDialogEventStart",
+      "name" : "applyFilter",
+      "config" : {
+        "guid" : "198E7E8F2065E6D5"
+      },
+      "visual" : {
+        "at" : { "x" : 64, "y" : 224 }
+      },
+      "connect" : [
+        { "id" : "f12", "to" : "f34" }
+      ]
+    }, {
+      "id" : "f26",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "openEditAddress",
+      "config" : {
+        "signature" : "openEditAddress",
+        "input" : {
+          "params" : [
+            { "name" : "addressID", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.addressID" : "param.addressID",
+            "out.editLocation" : "true"
+          }
+        },
+        "guid" : "198EFB3A6B3C9662"
+      },
+      "visual" : {
+        "at" : { "x" : 64, "y" : 512 }
+      },
+      "connect" : [
+        { "id" : "f28", "to" : "f27" }
+      ]
+    }, {
+      "id" : "f27",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 256, "y" : 512 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f21",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "openEditCp(String)",
+      "config" : {
+        "signature" : "openEditCp",
+        "input" : {
+          "params" : [
+            { "name" : "addressID", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.addressID" : "param.addressID",
+            "out.editCp" : "true"
+          }
+        },
+        "guid" : "198F0F3CFD5CCA1A"
+      },
+      "visual" : {
+        "at" : { "x" : 64, "y" : 592 }
+      },
+      "connect" : [
+        { "id" : "f23", "to" : "f22" }
+      ]
+    }, {
+      "id" : "f22",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 256, "y" : 592 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f24",
+      "type" : "HtmlDialogEventStart",
+      "name" : "clearFilter",
+      "config" : {
+        "guid" : "198F1236FE5B7F3F"
+      },
+      "visual" : {
+        "at" : { "x" : 64, "y" : 344 }
+      },
+      "connect" : [
+        { "id" : "f30", "to" : "f25" }
+      ]
+    }, {
+      "id" : "f25",
+      "type" : "Script",
+      "name" : "Clear filter",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import DTO.filter.AllSchoolAdressFilterDto;",
+            "import DTO.FilterSchoolAdressCityDto;",
+            "import DTO.EditAddressDto;",
+            "import java.util.Collections;",
+            "",
+            "out.filterOptions = new AllSchoolAdressFilterDto();",
+            "out.uiEditAddressDtoListFiltered = in.uiEditAddressDtoListAll;",
+            "out.listFilterSize = out.uiEditAddressDtoListFiltered.size();"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 232, "y" : 344 },
+        "size" : { "height" : 64 }
+      },
+      "connect" : [
+        { "id" : "f29", "to" : "f45", "via" : [ { "x" : 552, "y" : 344 } ] }
+      ]
+    }, {
+      "id" : "f34",
+      "type" : "Script",
+      "name" : "Prepare Filters",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import DTO.filter.CityFilterDto;",
+            "import modell.data.SchoolAddress;",
+            "",
+            "List<String> completeFilter = new List<String>();",
+            "CityFilterDto cityFilterDto = in.filterOptions.cityFilter;",
+            "",
+            "if (cityFilterDto.altenbeken) {",
+            "  completeFilter.add(\"Altenbeken\");",
+            "}",
+            "",
+            "if (cityFilterDto.baLi) {",
+            "  completeFilter.add(\"Bad Lippspringe\");",
+            "}",
+            "",
+            "if (cityFilterDto.baWue) {",
+            "  completeFilter.add(\"Bad Wünnenberg\");",
+            "}",
+            "",
+            "if (cityFilterDto.borchen) {",
+            "  completeFilter.add(\"Borchen\");",
+            "}",
+            "",
+            "if (cityFilterDto.bueren) {",
+            "  completeFilter.add(\"Büren\");",
+            "}",
+            "",
+            "if (cityFilterDto.delbrueck) {",
+            "  completeFilter.add(\"Delbrück\");",
+            "}",
+            "",
+            "if (cityFilterDto.hoevelhof) {",
+            "  completeFilter.add(\"Hövelhof\");",
+            "}",
+            "",
+            "if (cityFilterDto.lichtenau) {",
+            "  completeFilter.add(\"Lichtenau\");",
+            "}",
+            "",
+            "if (cityFilterDto.paderborn) {",
+            "  completeFilter.add(\"Paderborn\");",
+            "}",
+            "",
+            "if (cityFilterDto.salzkotten) {",
+            "  completeFilter.add(\"Salzkotten\");",
+            "}",
+            "",
+            "out.filterOptions.cityFilter.completeFilter = completeFilter;",
+            "",
+            "String filterGL = in.filterOptions.miscellaneousFilter.filterGL;",
+            "if (filterGL.isEmpty()) {",
+            "  out.filterOptions.miscellaneousFilter.filterGL = \"nichts\";",
+            "}",
+            "",
+            "String filterAddressListChoice = in.filterOptions.addressFilter.filterAddressListChoice;",
+            "if (filterAddressListChoice.isEmpty()) {",
+            "  out.filterOptions.addressFilter.filterAddressListChoice = \"--- Bitte auswählen ---\";",
+            "}",
+            "",
+            "String filterKindListChoice = in.filterOptions.miscellaneousFilter.filterKindListChoice;",
+            "if (filterKindListChoice.isEmpty()) {",
+            "  out.filterOptions.miscellaneousFilter.filterKindListChoice = \"--- Bitte auswählen ---\";",
+            "}",
+            "",
+            "String filterPraktikumListChoice = in.filterOptions.miscellaneousFilter.filterPraktikumListChoice;",
+            "if (filterPraktikumListChoice.isEmpty()) {",
+            "  out.filterOptions.miscellaneousFilter.filterPraktikumListChoice = \"--- Bitte auswählen ---\";",
+            "}",
+            "",
+            "String filterGemLernListChoice = in.filterOptions.miscellaneousFilter.filterGemLernListChoice;",
+            "if (filterGemLernListChoice.isEmpty()) {",
+            "  out.filterOptions.miscellaneousFilter.filterGemLernListChoice = \"--- Bitte auswählen ---\";",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 232, "y" : 224 }
+      },
+      "connect" : [
+        { "id" : "f35", "to" : "f36", "color" : "default" }
+      ]
+    }, {
+      "id" : "f36",
+      "type" : "Script",
+      "name" : "Apply filter",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import DTO.EditAddressDto;",
+            "import functions.Helper;",
+            "import java.util.Collections; ",
+            "",
+            "List<String> filterCityList = in.filterOptions.cityFilter.completeFilter;",
+            "String filterGL = in.filterOptions.miscellaneousFilter.filterGL;",
+            "String filterNamePart = in.filterOptions.nameOrNumberFilter.filterNamePart;",
+            "String filterNumberPart = in.filterOptions.nameOrNumberFilter.filterNumberPart;",
+            "String filterAddressPart = in.filterOptions.addressFilter.filterAddressPart;",
+            "String filterAddressListChoice = in.filterOptions.addressFilter.filterAddressListChoice;",
+            "String filterKindListChoice = in.filterOptions.miscellaneousFilter.filterKindListChoice;",
+            "String filterPraktikumListChoice = in.filterOptions.miscellaneousFilter.filterPraktikumListChoice;",
+            "String filterGemLernListChoice = in.filterOptions.miscellaneousFilter.filterGemLernListChoice;",
+            "",
+            "if (  !filterCityList.isEmpty() ",
+            "      || !filterNamePart.isEmpty() ",
+            "      || !filterNumberPart.isEmpty() ",
+            "      || !filterAddressPart.isEmpty() ",
+            "      || (filterAddressListChoice != \"--- Bitte auswählen ---\")",
+            "      || (filterKindListChoice != \"--- Bitte auswählen ---\")",
+            "      || (filterPraktikumListChoice != \"--- Bitte auswählen ---\")",
+            "      || (filterGemLernListChoice != \"--- Bitte auswählen ---\")",
+            "      || (filterGL != \"nichts\") ) {",
+            "",
+            "  List<EditAddressDto> dtoAddressList = new List<EditAddressDto>();",
+            "",
+            "  for (EditAddressDto eaDto : in.uiEditAddressDtoListAll) {",
+            "    if (filterCityList.isEmpty() || filterCityList.contains(eaDto.dtoSa.ort)) {",
+            "      if ((filterGL == \"nichts\") || (filterGL == eaDto.dtoMa.gem_lernen)) {",
+            "        if ((filterKindListChoice == \"--- Bitte auswählen ---\") || (filterKindListChoice == eaDto.dtoSm.schul_form)) {",
+            "          if ((filterKindListChoice == \"--- Bitte auswählen ---\") || (filterKindListChoice == eaDto.dtoSm.schul_form)) {",
+            "            if ((filterPraktikumListChoice == \"--- Bitte auswählen ---\") || (filterPraktikumListChoice.startsWith(eaDto.dtoMa.praktikum))) {",
+            "              if ((filterGemLernListChoice == \"--- Bitte auswählen ---\") || (filterGemLernListChoice.startsWith(eaDto.dtoMa.gem_lernen))) {",
+            "                if (filterNamePart.isEmpty() || Helper.equalsInPart(eaDto.dtoMa.name_kurz, filterNamePart)) {",
+            "                  if (filterNumberPart.isEmpty() || Helper.equalsInPart(eaDto.dtoSm.schul_nr.toString(), filterNumberPart)) {",
+            "                    if (filterAddressPart.isEmpty() || Helper.equalsInPart(eaDto.dtoSa.strasse, filterAddressPart)) {",
+            "                      dtoAddressList.add(eaDto);",
+            "                    }",
+            "                  }",
+            "                }",
+            "              }",
+            "            }",
+            "          }",
+            "        }",
+            "      }",
+            "    }",
+            "  }",
+            "",
+            "  out.uiEditAddressDtoListFiltered = dtoAddressList;",
+            "} ",
+            "",
+            "else {",
+            "  out.uiEditAddressDtoListFiltered = in.uiEditAddressDtoListAll;",
+            "}",
+            "out.listFilterSize = out.uiEditAddressDtoListFiltered.size();"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 392, "y" : 224 }
+      },
+      "connect" : [
+        { "id" : "f37", "to" : "f45", "color" : "default" }
+      ]
+    }, {
+      "id" : "f19",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "close",
+      "config" : {
+        "signature" : "close",
+        "guid" : "1990588A52ED90FE"
+      },
+      "visual" : {
+        "at" : { "x" : 64, "y" : 688 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "HtmlDialogEventStart",
+      "name" : "exit",
+      "config" : {
+        "guid" : "199059015C7100DE"
+      },
+      "visual" : {
+        "at" : { "x" : 56, "y" : 792 }
+      },
+      "connect" : [
+        { "id" : "f20", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f33",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 1232, "y" : 432 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f39",
+      "type" : "Script",
+      "name" : "Select all cities in Filter",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import DTO.filter.CityFilterDto;",
+            "import modell.data.SchoolAddress;",
+            "",
+            "List<String> completeFilter = new List<String>();",
+            "CityFilterDto cityFilterDto = in.filterOptions.cityFilter;",
+            "List<String> availableList = cityFilterDto.availableList;",
+            "",
+            "if (cityFilterDto.altenbeken) {",
+            "  completeFilter.add(\"Altenbeken\");",
+            "}",
+            "",
+            "if (cityFilterDto.baLi) {",
+            "  completeFilter.add(\"Bad Lippspringe\");",
+            "}",
+            "",
+            "if (cityFilterDto.baWue) {",
+            "  completeFilter.add(\"Bad Wünnenberg\");",
+            "}",
+            "",
+            "if (cityFilterDto.borchen) {",
+            "  completeFilter.add(\"Borchen\");",
+            "}",
+            "",
+            "if (cityFilterDto.bueren) {",
+            "  completeFilter.add(\"Büren\");",
+            "}",
+            "",
+            "if (cityFilterDto.delbrueck) {",
+            "  completeFilter.add(\"Delbrück\");",
+            "}",
+            "",
+            "if (cityFilterDto.hoevelhof) {",
+            "  completeFilter.add(\"Hövelhof\");",
+            "}",
+            "",
+            "if (cityFilterDto.lichtenau) {",
+            "  completeFilter.add(\"Lichtenau\");",
+            "}",
+            "",
+            "if (cityFilterDto.paderborn) {",
+            "  completeFilter.add(\"Paderborn\");",
+            "}",
+            "",
+            "if (cityFilterDto.salzkotten) {",
+            "  completeFilter.add(\"Salzkotten\");",
+            "}",
+            "",
+            "Boolean destState = true;",
+            "if (completeFilter.size() > availableList.size()/2) {",
+            "  destState = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Altenbeken\")) {",
+            "  cityFilterDto.altenbeken = destState;  ",
+            "} else {",
+            "  cityFilterDto.altenbeken = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Bad Lippspringe\")) {",
+            "  cityFilterDto.baLi = destState;  ",
+            "} else {",
+            "  cityFilterDto.baLi = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Bad Wünnenberg\")) {",
+            "  cityFilterDto.baWue = destState;  ",
+            "} else {",
+            "  cityFilterDto.baWue = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Borchen\")) {",
+            "  cityFilterDto.borchen = destState;  ",
+            "} else {",
+            "  cityFilterDto.borchen = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Büren\")) {",
+            "  cityFilterDto.bueren = destState;  ",
+            "} else {",
+            "  cityFilterDto.bueren = false;",
+            "}",
+            "",
+            "",
+            "if (availableList.contains(\"Delbrück\")) {",
+            "  cityFilterDto.delbrueck = destState;  ",
+            "} else {",
+            "  cityFilterDto.delbrueck = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Hövelhof\")) {",
+            "  cityFilterDto.hoevelhof = destState;  ",
+            "} else {",
+            "  cityFilterDto.hoevelhof = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Lichtenau\")) {",
+            "  cityFilterDto.lichtenau = destState;  ",
+            "} else {",
+            "  cityFilterDto.lichtenau = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Paderborn\")) {",
+            "  cityFilterDto.paderborn = destState;  ",
+            "} else {",
+            "  cityFilterDto.paderborn = false;",
+            "}",
+            "",
+            "if (availableList.contains(\"Salzkotten\")) {",
+            "  cityFilterDto.salzkotten = destState;  ",
+            "} else {",
+            "  cityFilterDto.salzkotten = false;",
+            "}",
+            "",
+            "",
+            "",
+            "out.filterOptions.cityFilter = cityFilterDto;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 240, "y" : 432 },
+        "size" : { "width" : 136, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f40", "to" : "f33", "color" : "default" }
+      ]
+    }, {
+      "id" : "f18",
+      "type" : "Alternative",
+      "config" : {
+        "conditions" : {
+          "f43" : "in.filterOptions.addressFilter == null"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1048, "y" : 112 },
+        "labelOffset" : { "x" : 14, "y" : 34 }
+      },
+      "connect" : [
+        { "id" : "f43", "to" : "f42" },
+        { "id" : "f44", "to" : "f34", "via" : [ { "x" : 1048, "y" : 168 }, { "x" : 232, "y" : 168 } ] }
+      ]
+    }, {
+      "id" : "f42",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 1232, "y" : 112 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f45",
+      "type" : "Script",
+      "name" : "Reset ChoiceLists",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import DTO.EditAddressDto;",
+            "import java.util.Collections; ",
+            "",
+            "",
+            "// Liste Städte/Gemeinden",
+            "List<String> filterList = new List<String>();",
+            "for (EditAddressDto dtoFiltered : out.uiEditAddressDtoListFiltered) {",
+            "  String value = dtoFiltered.dtoSa.ort;",
+            "  if (!filterList.contains(value)) {",
+            "    filterList.add(value);",
+            "  }",
+            "}",
+            "",
+            "out.filterOptions.cityFilter.availableList = filterList;",
+            "",
+            "",
+            "// Liste Strassen",
+            "filterList = new List<String>();",
+            "for (EditAddressDto dtoFiltered : out.uiEditAddressDtoListFiltered) {",
+            "  String value = dtoFiltered.str_hnr + \", \" + dtoFiltered.plz_ort;",
+            "  if (!filterList.contains(value)) {",
+            "    filterList.add(value);",
+            "  }",
+            "}",
+            "Collections.sort(filterList);",
+            "if (filterList.size() > 1) {filterList.add(0,\"--- Bitte auswählen ---\");}",
+            "else if (filterList.size() < 1) {filterList.add(0,\"--- Keine Werte verfügbar ---\");}",
+            "out.filterOptions.addressFilter.filterAddressList = filterList;",
+            "",
+            "",
+            "// Liste Schulform",
+            "filterList = new List<String>();",
+            "for (EditAddressDto dtoFiltered : out.uiEditAddressDtoListFiltered) {",
+            "  String value = dtoFiltered.dtoSm.schul_form;",
+            "  if (!filterList.contains(value)) {",
+            "    filterList.add(value);",
+            "  }",
+            "}",
+            "Collections.sort(filterList);",
+            "if (filterList.size() > 1) {filterList.add(0,\"--- Bitte auswählen ---\");}",
+            "else if (filterList.size() < 1) {filterList.add(0,\"--- Keine Werte verfügbar ---\");}",
+            "out.filterOptions.miscellaneousFilter.filterKindList = filterList;",
+            "",
+            "",
+            "// Liste Gemeinsames Lernen",
+            "filterList = new List<String>();",
+            "for (EditAddressDto dtoFiltered : out.uiEditAddressDtoListFiltered) {",
+            "  String value;",
+            "  if (dtoFiltered.dtoMa.gem_lernen == \"Ja\") {",
+            "    value = \"Ja, die Schule ist EINE Schule des Gemeinsamen Lernens\";",
+            "  } else {",
+            "    value = \"Nein, die Schule ist KEINE Schule des Gemeinsamen Lernens\";",
+            "  }",
+            "  ",
+            "  if (!filterList.contains(value)) {",
+            "    filterList.add(value);",
+            "  }",
+            "}",
+            "Collections.sort(filterList);",
+            "if (filterList.size() > 1) {filterList.add(0,\"--- Bitte auswählen ---\");}",
+            "else if (filterList.size() < 1) {filterList.add(0,\"--- Keine Werte verfügbar ---\");}",
+            "out.filterOptions.miscellaneousFilter.filterGemLernList = filterList;",
+            "",
+            "",
+            "// Liste Praktikum",
+            "filterList = new List<String>();",
+            "for (EditAddressDto dtoFiltered : out.uiEditAddressDtoListFiltered) {",
+            "  String value;",
+            "  if (dtoFiltered.dtoMa.praktikum == \"Ja\") {",
+            "    value = \"Ja, das Schulamt koordiniert die Betriebspraktika dieser Schule\";",
+            "  } else {",
+            "    value = \"Nein, das Schulamt koordiniert die Betriebspraktika dieser Schule\";",
+            "  }",
+            "  ",
+            "  if (!filterList.contains(value)) {",
+            "    filterList.add(value);",
+            "  }",
+            "}",
+            "Collections.sort(filterList);",
+            "if (filterList.size() > 1) {filterList.add(0,\"--- Bitte auswählen ---\");}",
+            "else if (filterList.size() < 1) {filterList.add(0,\"--- Keine Werte verfügbar ---\");}",
+            "out.filterOptions.miscellaneousFilter.filterPraktikumList = filterList;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 552, "y" : 224 }
+      },
+      "connect" : [
+        { "id" : "f46", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 256, "y" : 688 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f31",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "selectAllCities(Boolean)",
+      "config" : {
+        "signature" : "selectAllCities",
+        "input" : {
+          "params" : [
+            { "name" : "dummy", "type" : "Boolean", "desc" : "" }
+          ],
+          "map" : { }
+        },
+        "guid" : "19910DB23B54C5D9"
+      },
+      "visual" : {
+        "at" : { "x" : 64, "y" : 432 }
+      },
+      "connect" : [
+        { "id" : "f32", "to" : "f39" }
+      ]
+    }, {
+      "id" : "f38",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "exit_save()",
+      "config" : {
+        "signature" : "exit_save",
+        "guid" : "199B90D213DCE588"
+      },
+      "visual" : {
+        "at" : { "x" : 64, "y" : 880 }
+      },
+      "connect" : [
+        { "id" : "f48", "to" : "f49" }
+      ]
+    }, {
+      "id" : "f47",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 424, "y" : 880 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f49",
+      "type" : "Script",
+      "name" : "Notify FME",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import java.net.http.HttpResponse;",
+            "import functions.FMEDataUpload;",
+            "String error = \"NO\";",
+            "if (in.debugFME){",
+            "  error = \"YES\";",
+            "}",
+            "HttpResponse<String> response = FMEDataUpload.triggerFME(error);",
+            "ivy.log.warn(response.body());",
+            "String body = response.body().toString();",
+            "ivy.log.warn(response.statusCode());",
+            "if(response.statusCode() != 200){",
+            "  String body = response.body().toString();",
+            "  ivy.log.warn(body.split(\"Status Message:\").get(1).split(\"</div>\").get(0).trim());",
+            "  in.restResponseMessage = body.split(\"Termination Message:\").get(1).split(\"</div>\").get(0).trim();",
+            "}else {",
+            "  in.restResponseMessage = \"\";",
+            "}",
+            "/*",
+            "HttpResponse<String> response2 = FMEDataUpload.triggerFME(\"No\");",
+            "ivy.log.warn(response2.body());",
+            "String body2 = response2.body().toString();",
+            "ivy.log.warn(response2.statusCode());",
+            "*/"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 192, "y" : 880 }
+      },
+      "connect" : [
+        { "id" : "f50", "to" : "f51", "color" : "default" }
+      ]
+    }, {
+      "id" : "f51",
+      "type" : "Alternative",
+      "config" : {
+        "conditions" : {
+          "f54" : "!in.restResponseMessage.isEmpty()",
+          "f52" : ""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 320, "y" : 880 },
+        "labelOffset" : { "x" : 14, "y" : 34 }
+      },
+      "connect" : [
+        { "id" : "f52", "to" : "f47", "color" : "default" },
+        { "id" : "f54", "to" : "f53" }
+      ]
+    }, {
+      "id" : "f53",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 424, "y" : 952 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    } ]
+}

@@ -1,0 +1,164 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/form/12.0.6/form.json",
+  "id" : "7be64b6a-57a6-4b21-a736-602ad1bec74b",
+  "components" : [ {
+    "cid" : "dialog15",
+    "type" : "Dialog",
+    "config" : {
+      "header" : "Edit Row",
+      "linkedComponent" : "datatable2"
+    }
+  }, {
+    "cid" : "dialog36",
+    "type" : "Dialog",
+    "config" : {
+      "components" : [ {
+        "cid" : "input39",
+        "type" : "Input",
+        "config" : {
+          "disabled" : "#{true}",
+          "label" : "Dto Cp Zusammenfassung",
+          "value" : "#{currentRow.dtoCpZusammenfassung}"
+        }
+      }, {
+        "cid" : "select44",
+        "type" : "Select",
+        "config" : {
+          "dynamicItemsList" : "#{data.uiRollenReflist}",
+          "label" : "Rolle",
+          "value" : "#{currentRow.rolle}"
+        }
+      }, {
+        "cid" : "input40",
+        "type" : "Input",
+        "config" : {
+          "visible" : "#{'currentRow.rolle' eq 'HSU-Lehrkraft'}",
+          "label" : "Sprache",
+          "value" : "#{currentRow.dtoAaLt.sprache}"
+        }
+      }, {
+        "cid" : "input41",
+        "type" : "Input",
+        "config" : {
+          "visible" : "#{'currentRow.rolle' eq 'HSU-Lehrkraft'}",
+          "label" : "Stammschulamt",
+          "value" : "#{currentRow.dtoAaLt.st_sch_amt}"
+        }
+      }, {
+        "cid" : "input42",
+        "type" : "Input",
+        "config" : {
+          "visible" : "#{'currentRow.rolle' eq 'HSU-Lehrkraft'}",
+          "label" : "Stammschule",
+          "value" : "#{currentRow.dtoAaLt.st_schule}"
+        }
+      } ],
+      "header" : "Edit Row",
+      "linkedComponent" : "datatable21"
+    }
+  }, {
+    "cid" : "fieldset1",
+    "type" : "Fieldset",
+    "config" : {
+      "components" : [ {
+        "cid" : "fieldset26",
+        "type" : "Fieldset",
+        "config" : {
+          "components" : [ {
+            "cid" : "datatable21",
+            "type" : "DataTable",
+            "config" : {
+              "components" : [ {
+                "cid" : "datatablecolumn24",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "Ansprechperson",
+                  "value" : "dtoCpZusammenfassung"
+                }
+              }, {
+                "cid" : "datatablecolumn25",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "rolle",
+                  "value" : "rolle"
+                }
+              }, {
+                "cid" : "datatablecolumn33",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "Sprache",
+                  "value" : "dtoAaLt.sprache"
+                }
+              }, {
+                "cid" : "datatablecolumn31",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "Stammschule",
+                  "value" : "dtoAaLt.st_schule"
+                }
+              }, {
+                "cid" : "datatablecolumn34",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "Träger",
+                  "value" : "dtoSbCp.traeger_nr.kurzbez"
+                }
+              }, {
+                "cid" : "datatablecolumn28",
+                "type" : "DataTableColumn",
+                "config" : {
+                  "header" : "Actions",
+                  "components" : [ {
+                    "cid" : "button37",
+                    "type" : "Button",
+                    "config" : {
+                      "action" : "editRow",
+                      "type" : "EDIT",
+                      "icon" : "pi pi-pencil"
+                    }
+                  }, {
+                    "cid" : "button38",
+                    "type" : "Button",
+                    "config" : {
+                      "action" : "deleteRow",
+                      "variant" : "DANGER",
+                      "type" : "DELETE",
+                      "icon" : "pi pi-trash",
+                      "confirmDialog" : true,
+                      "confirmHeader" : "Delete Confirmation",
+                      "confirmMessage" : "Are you sure you want to delete row: #{row}?",
+                      "confirmOkValue" : "Yes",
+                      "confirmCancelValue" : "No"
+                    }
+                  } ],
+                  "asActionColumn" : true
+                }
+              } ],
+              "value" : "#{data.uiEditCpDtoList}",
+              "maxRows" : "10",
+              "isEditable" : true,
+              "editDialogId" : "dialog36",
+              "addButton" : true
+            }
+          } ],
+          "legend" : "Bestehende Ansprechpersonen"
+        }
+      }, {
+        "cid" : "button45",
+        "type" : "Button",
+        "config" : {
+          "name" : "Neue Ansprechperson hinzufügen",
+          "action" : "#{logic.addContactPerson()}"
+        }
+      }, {
+        "cid" : "button35",
+        "type" : "Button",
+        "config" : {
+          "name" : "Speichern und Schließen",
+          "action" : "#{logic.close}"
+        }
+      } ],
+      "legend" : "Bearbeiten der Ansprechpersonen des Standortes"
+    }
+  } ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "StudentQuantity",
+  "namespace" : "modell.data",
+  "isBusinessCaseData" : false,
+  "entity" : {
+    "tableName" : "kr_pb_sd_StudentQuantity"
+  },
+  "fields" : [ {
+    "name" : "id",
+    "type" : "Integer",
+    "comment" : "Identifier",
+    "modifiers" : [ "PERSISTENT", "ID", "GENERATED" ],
+    "entity" : {
+      "orphanRemoval" : false
+    }
+  },
+{
+   "name" : "schul_nr",
+   "type" : "Integer",
+   "modifiers" : [ "PERSISTENT" ],
+   "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+   }
+},
+{
+   "name" : "anzahl",
+   "type" : "Integer",
+   "modifiers" : [ "PERSISTENT" ],
+   "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+   }
+} ]
+}

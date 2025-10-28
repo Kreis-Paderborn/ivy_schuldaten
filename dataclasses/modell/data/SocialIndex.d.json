@@ -1,0 +1,71 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "SocialIndex",
+  "namespace" : "modell.data",
+  "isBusinessCaseData" : false,
+  "entity" : {
+    "tableName" : "kr_pb_sd_SocialIndex"
+  },
+  "fields" : [ {
+    "name" : "id",
+    "type" : "Integer",
+    "comment" : "Identifier",
+    "modifiers" : [ "PERSISTENT", "ID", "GENERATED" ],
+    "entity" : {
+      "orphanRemoval" : false
+    }
+  },{
+   "name" : "schul_nr",
+   "type" : "Integer",
+   "modifiers" : [ "PERSISTENT" ],
+   "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+   }
+},
+{
+   "name" : "sozi_index",
+   "type" : "Integer",
+   "modifiers" : [ "PERSISTENT" ],
+   "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+   }
+},
+{
+   "name" : "kurz_besch",
+   "type" : "String",
+   "modifiers" : [ "PERSISTENT" ],
+   "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+   }
+},
+{
+   "name" : "bez_reg",
+   "type" : "String",
+   "modifiers" : [ "PERSISTENT" ],
+   "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+   }
+},
+{
+   "name" : "kreis",
+   "type" : "String",
+   "modifiers" : [ "PERSISTENT" ],
+   "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+   }
+},
+{
+   "name" : "gem_name",
+   "type" : "String",
+   "modifiers" : [ "PERSISTENT" ],
+   "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+   }
+} ]
+}

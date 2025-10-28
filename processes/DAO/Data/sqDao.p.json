@@ -1,0 +1,129 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/12.0.0/process.json",
+  "id" : "1987E3CB54013617",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "DAO.Data.sqDaoData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "getBy",
+      "config" : {
+        "signature" : "getBy"
+      },
+      "visual" : {
+        "at" : { "x" : 128, "y" : 104 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "Script",
+      "name" : "getBy",
+      "visual" : {
+        "at" : { "x" : 320, "y" : 104 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f18" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "CallSubStart",
+      "name" : "getAll()",
+      "config" : {
+        "signature" : "getAll"
+      },
+      "visual" : {
+        "at" : { "x" : 128, "y" : 248 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "Script",
+      "name" : "getAll()",
+      "visual" : {
+        "at" : { "x" : 320, "y" : 248 }
+      },
+      "connect" : [
+        { "id" : "f12", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 512, "y" : 248 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f5",
+      "type" : "CallSubStart",
+      "name" : "save()",
+      "config" : {
+        "signature" : "save"
+      },
+      "visual" : {
+        "at" : { "x" : 128, "y" : 416 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f7" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 512, "y" : 416 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f13",
+      "type" : "CallSubStart",
+      "name" : "delete()",
+      "config" : {
+        "signature" : "delete"
+      },
+      "visual" : {
+        "at" : { "x" : 128, "y" : 576 }
+      },
+      "connect" : [
+        { "id" : "f15", "to" : "f14" }
+      ]
+    }, {
+      "id" : "f14",
+      "type" : "Script",
+      "name" : "delete",
+      "visual" : {
+        "at" : { "x" : 320, "y" : 576 }
+      },
+      "connect" : [
+        { "id" : "f17", "to" : "f16" }
+      ]
+    }, {
+      "id" : "f16",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 512, "y" : 576 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f7",
+      "type" : "Script",
+      "name" : "save",
+      "visual" : {
+        "at" : { "x" : 320, "y" : 416 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f8", "color" : "default" }
+      ]
+    }, {
+      "id" : "f18",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 512, "y" : 104 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    } ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "aaltDTO",
+  "namespace" : "DTO.join",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "adress_id",
+    "type" : "String"
+  }, {
+    "name" : "ansp_id",
+    "type" : "String"
+  }, {
+    "name" : "sprache",
+    "type" : "String"
+  }, {
+    "name" : "st_sch_amt",
+    "type" : "String"
+  }, {
+    "name" : "st_schule",
+    "type" : "String"
+  }, {
+    "name" : "x_erf_am",
+    "type" : "Date"
+  }, {
+    "name" : "x_erf_von",
+    "type" : "String"
+  }, {
+    "name" : "x_ff_am",
+    "type" : "Date"
+  }, {
+    "name" : "x_ff_von",
+    "type" : "String"
+  } ]
+}

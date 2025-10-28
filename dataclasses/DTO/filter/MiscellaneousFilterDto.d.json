@@ -1,0 +1,28 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "MiscellaneousFilterDto",
+  "namespace" : "DTO.filter",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "filterGL",
+    "type" : "String"
+  }, {
+    "name" : "filterKindList",
+    "type" : "List<String>"
+  }, {
+    "name" : "filterKindListChoice",
+    "type" : "String"
+  }, {
+    "name" : "filterPraktikumList",
+    "type" : "List<String>"
+  }, {
+    "name" : "filterPraktikumListChoice",
+    "type" : "String"
+  }, {
+    "name" : "filterGemLernList",
+    "type" : "List<String>"
+  }, {
+    "name" : "filterGemLernListChoice",
+    "type" : "String"
+  } ]
+}

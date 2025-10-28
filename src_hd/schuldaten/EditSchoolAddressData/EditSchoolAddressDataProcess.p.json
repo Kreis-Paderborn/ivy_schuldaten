@@ -1,0 +1,404 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/12.0.0/process.json",
+  "id" : "198E63CD6D0C98BF",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "schuldaten.EditSchoolAddressData.EditSchoolAddressDataData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "editSchoolAdress(addressID)",
+      "config" : {
+        "signature" : "editSchoolAdress",
+        "input" : {
+          "params" : [
+            { "name" : "addressID", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.uiAddressID" : "param.addressID"
+          }
+        },
+        "guid" : "198D8B2A2F621F71"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f15" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 1368, "y" : 64 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "198D8B2A301F5D34"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f5", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll SchoolMasters",
+      "config" : {
+        "processCall" : "DAO/Data/smDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiSmList" : "result.daoSmList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 584, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f13", "color" : "default" }
+      ]
+    }, {
+      "id" : "f13",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll MasterAdditions",
+      "config" : {
+        "processCall" : "DAO/Data/maDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiMaList" : "result.daoMaList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 744, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f10", "color" : "default" }
+      ]
+    }, {
+      "id" : "f15",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll SchoolAddresses",
+      "config" : {
+        "processCall" : "DAO/Data/saDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiSaList" : "result.daoSaList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 264, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f8", "color" : "default" }
+      ]
+    }, {
+      "id" : "f17",
+      "type" : "Script",
+      "name" : "Build DTO from DAOs",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import modell.data.SchoolAddress;",
+            "import modell.data.AddressAddition;",
+            "import modell.data.SchoolMaster;",
+            "import modell.data.MasterAddition;",
+            "import modell.join.SchoolMaster_SchoolLevel;",
+            "import modell.data.SchoolLevel;",
+            "",
+            "import DTO.EditAddressDto;",
+            "",
+            "// Das ist die Address-ID, für die der Dialog aufgerufen wurde.",
+            "String myAddressId = in.uiAddressID;",
+            "int mySchoolNumber;",
+            "EditAddressDto addressDto = new EditAddressDto();",
+            "",
+            "// Daten der Adresse heraussuchen",
+            "for (SchoolAddress sa : in.uiSaList) {",
+            "",
+            "  if (sa.adress_id == myAddressId) {",
+            "    addressDto.dtoSa = sa;",
+            "    mySchoolNumber = sa.schul_nr;",
+            "",
+            "    for (AddressAddition aa : in.uiAaList) {",
+            "      if (aa.adress_id == myAddressId) {",
+            "        addressDto.dtoAa = aa;",
+            "      }",
+            "    }",
+            "    break;",
+            "  }",
+            "}",
+            "",
+            "// Daten der Stammdaten heraussuchen",
+            "for (SchoolMaster sm : in.uiSmList) {",
+            "",
+            "  if (sm.schul_nr == mySchoolNumber) {",
+            "    addressDto.dtoSm = sm;",
+            "",
+            "    for (MasterAddition ma : in.uiMaList) {",
+            "      if  (ma.schul_nr == mySchoolNumber) {",
+            "        addressDto.dtoMa = ma;",
+            "      }",
+            "    }",
+            "    break;",
+            "  }",
+            "}",
+            "",
+            "// Einzelwerte zusammensetzen",
+            "addressDto.name = addressDto.dtoMa.name_kurz;",
+            "if (addressDto.dtoSa.art == \"H\") {",
+            "  addressDto.art_lang = \"Hauptstandort\";",
+            "} else {",
+            "  addressDto.art_lang = \"Nebenstandort\";",
+            "}",
+            "addressDto.schulform = addressDto.dtoSm.schul_form;",
+            "addressDto.str_hnr = addressDto.dtoSa.strasse;",
+            "addressDto.plz_ort = addressDto.dtoSa.plz.toString() + \" \" + addressDto.dtoSa.ort;",
+            "",
+            "// Daten der Schulstufen herraussuchen",
+            "List<SchoolLevel> dtoSelectedSchoolLevelList = new List<SchoolLevel>();",
+            "  for (SchoolMaster_SchoolLevel smsl : in.uiSmslList) {",
+            "      if (smsl.schul_nr.schul_nr == addressDto.dtoSm.schul_nr) {",
+            "          dtoSelectedSchoolLevelList.add(smsl.stufe_schl);",
+            "          addressDto.dtoSmSlList.add(smsl);",
+            "      }",
+            "    }",
+            "  addressDto.dtoSlList = dtoSelectedSchoolLevelList;",
+            "",
+            "out.uiEditAddressDto = addressDto;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1224, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f18", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll AddressAdditions",
+      "config" : {
+        "processCall" : "DAO/Data/aaDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAaList" : "result.daoAaList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 424, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f6", "color" : "default" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll SchoolLevel",
+      "config" : {
+        "processCall" : "DAO/Data/slDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiSlList" : "result.daoSlList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 904, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f12", "color" : "default" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "SubProcessCall",
+      "name" : "Dao GetAll SchoolMasterSchoolLevel",
+      "config" : {
+        "processCall" : "DAO/Join/smslDao:getAll()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiSmslList" : "result.daoSmSlList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1064, "y" : 65 },
+        "size" : { "width" : 160, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f17", "color" : "default" }
+      ]
+    }, {
+      "id" : "f20",
+      "type" : "HtmlDialogEventStart",
+      "name" : "saveAndClose",
+      "config" : {
+        "guid" : "198EA127FE0546CF"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 256 }
+      },
+      "connect" : [
+        { "id" : "f22", "to" : "f21" }
+      ]
+    }, {
+      "id" : "f21",
+      "type" : "SubProcessCall",
+      "name" : "Dao Save AdressAddition",
+      "config" : {
+        "processCall" : "DAO/Data/aaDao:save(modell.data.AddressAddition)",
+        "call" : {
+          "map" : {
+            "param.daoAa" : "in.uiEditAddressDto.dtoAa"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 256 }
+      },
+      "connect" : [
+        { "id" : "f24", "to" : "f23" }
+      ]
+    }, {
+      "id" : "f23",
+      "type" : "SubProcessCall",
+      "name" : "Dao Save MasterAddition",
+      "config" : {
+        "processCall" : "DAO/Data/maDao:save(modell.data.MasterAddition)",
+        "call" : {
+          "map" : {
+            "param.daoMa" : "in.uiEditAddressDto.dtoMa"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 256 }
+      },
+      "connect" : [
+        { "id" : "f26", "to" : "f29" }
+      ]
+    }, {
+      "id" : "f25",
+      "type" : "SubProcessCall",
+      "name" : "Dao Save SchoolMaster_SchoolLevel",
+      "config" : {
+        "processCall" : "DAO/Join/smslDao:bulkAdd(List<modell.join.SchoolMaster_SchoolLevel>)",
+        "call" : {
+          "map" : {
+            "param.daoSmSlList" : "in.uiEditAddressDto.dtoSmSlList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1088, "y" : 256 },
+        "size" : { "width" : 160, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f32", "to" : "f31" }
+      ]
+    }, {
+      "id" : "f27",
+      "type" : "Script",
+      "name" : "Identify SchoolMaster_SchoolLevel Change",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import DTO.join.smslDTO;",
+            "",
+            "import modell.data.SchoolLevel;",
+            "import modell.join.SchoolMaster_SchoolLevel;",
+            "",
+            "List<String> tmpKeys = new List<String>();",
+            "in.uiEditAddressDto.dtoSmSlList.clear();",
+            "for(SchoolLevel sl : in.uiEditAddressDto.dtoSlList){",
+            "  if(!tmpKeys.contains(sl.stufe_schl)){",
+            "    SchoolMaster_SchoolLevel smsl = new SchoolMaster_SchoolLevel();",
+            "    smsl.schul_nr = in.uiEditAddressDto.dtoSm;",
+            "    smsl.stufe_schl = sl;",
+            "    in.uiEditAddressDto.dtoSmSlList.add(smsl);",
+            "    tmpKeys.add(sl.stufe_schl);",
+            "    smslDTO tempSmslDto = new smslDTO();",
+            "    tempSmslDto.schul_nr = smsl.schul_nr.schul_nr;",
+            "    tempSmslDto.stufe_schl = sl.stufe_schl;",
+            "    in.uiSmslDTOList.add(tempSmslDto);",
+            "  }",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 832, "y" : 256 },
+        "size" : { "width" : 192, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f28", "to" : "f25", "color" : "default" }
+      ]
+    }, {
+      "id" : "f29",
+      "type" : "SubProcessCall",
+      "name" : "Dao Delete SchoolMaster_SchoolLevel",
+      "config" : {
+        "processCall" : "DAO/Join/smslDao:deleteList(List<modell.join.SchoolMaster_SchoolLevel>)",
+        "call" : {
+          "map" : {
+            "param.daoSmSlList" : "in.uiEditAddressDto.dtoSmSlList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 640, "y" : 256 }
+      },
+      "connect" : [
+        { "id" : "f30", "to" : "f27", "color" : "default" }
+      ]
+    }, {
+      "id" : "f31",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 1408, "y" : 256 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f33",
+      "type" : "Script",
+      "name" : "Upload to FME",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import functions.FMEDataUpload;",
+            "String schoolLocation = in.uiEditAddressDto.dtoSa.adress_id;",
+            "FMEDataUpload.uploadSchoolData(in.uiEditAddressDto.dtoMa, \"MasterAddition\", schoolLocation);",
+            "FMEDataUpload.uploadSchoolData(in.uiEditAddressDto.dtoAa, \"AddressAddition\", schoolLocation);",
+            "FMEDataUpload.uploadSchoolData(in.uiSmslDTOList, \"SchoolMaster_SchoolLevel\", schoolLocation);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 1272, "y" : 408 }
+      }
+    } ]
+}

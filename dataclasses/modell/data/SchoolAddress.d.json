@@ -1,0 +1,77 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "SchoolAddress",
+  "namespace" : "modell.data",
+  "isBusinessCaseData" : false,
+  "entity" : {
+    "tableName" : "kr_pb_sd_SchoolAddress"
+  },
+  "fields" : [ {
+    "name" : "schul_nr",
+    "type" : "Integer",
+    "comment" : "Alias: Schulnummer",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "adress_id",
+    "type" : "String",
+    "comment" : "Alias: Adress ID",
+    "modifiers" : [ "PERSISTENT", "ID" ],
+    "entity" : {
+      "databaseFieldLength" : "50",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "plz",
+    "type" : "Integer",
+    "comment" : "Alias: Postleitzahl",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "ort",
+    "type" : "String",
+    "comment" : "Alias: Ort",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "50",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "strasse",
+    "type" : "String",
+    "comment" : "Alias: Strasse",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "60",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "art",
+    "type" : "String",
+    "comment" : "Alias: Art der Adresse\n\nÄnderung 23.09.2024: Haupt- oder Nebensitz nur noch mit H und N abgekürzt",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "1",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "lage_kpb",
+    "type" : "Float",
+    "comment" : "Alias: Lage zum Kreis Paderborn [km]",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  } ]
+}

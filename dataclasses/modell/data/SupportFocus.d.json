@@ -1,0 +1,44 @@
+﻿{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "SupportFocus",
+  "namespace" : "modell.data",
+  "isBusinessCaseData" : false,
+  "entity" : {
+    "tableName" : "kr_pb_sd_SupportFocus"
+  },
+  "fields" : [
+    {
+      "name" : "schul_nr",
+      "type" : "Integer",
+      "comment" : "Alias: Schulnummer",
+      "modifiers" : [ "PERSISTENT", "ID" ],
+      "entity" : {
+        "databaseFieldLength" : null,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "foerd_schw",
+      "type" : "String",
+      "comment" : "Alias: Förderschwerpunkt",
+      "modifiers" : [ "PERSISTENT", "NOT_NULLABLE" ],
+      "entity" : {
+        "databaseFieldLength" : 50,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    },
+    {
+      "name" : "fsp_schl",
+      "type" : "String",
+      "comment" : "Alias: Förderschwerpunkt (Schlüssel)",
+      "modifiers" : [ "PERSISTENT" ],
+      "entity" : {
+        "databaseFieldLength" : 2,
+        "cascadeTypes" : [ "PERSIST", "MERGE" ],
+        "orphanRemoval" : false
+      }
+    }
+  ]
+}

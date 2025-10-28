@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<role>
+    <identifier>Everybody</identifier>
+    <role>
+        <identifier>2100_SD_REST</identifier>
+    </role>
+    <role>
+        <identifier>2100_EDIT_FB40_SD</identifier>
+    </role>
+    <role>
+        <identifier>2100_EDIT_FB51_SD</identifier>
+    </role>
+    <role>
+        <identifier>SD_Start</identifier>
+        <role>
+            <identifier>SD_Start_DEV</identifier>
+        </role>
+    </role>
+</role>

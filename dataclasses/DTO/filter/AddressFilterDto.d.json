@@ -1,0 +1,16 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "AddressFilterDto",
+  "namespace" : "DTO.filter",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "filterAddressPart",
+    "type" : "String"
+  }, {
+    "name" : "filterAddressList",
+    "type" : "List<String>"
+  }, {
+    "name" : "filterAddressListChoice",
+    "type" : "String"
+  } ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "AllSchoolAdressFilterDto",
+  "namespace" : "DTO.filter",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "cityFilter",
+    "type" : "DTO.filter.CityFilterDto"
+  }, {
+    "name" : "miscellaneousFilter",
+    "type" : "DTO.filter.MiscellaneousFilterDto"
+  }, {
+    "name" : "nameOrNumberFilter",
+    "type" : "DTO.filter.NameOrNumberFilterDto"
+  }, {
+    "name" : "addressFilter",
+    "type" : "DTO.filter.AddressFilterDto",
+    "modifiers" : [ "PERSISTENT" ]
+  } ]
+}

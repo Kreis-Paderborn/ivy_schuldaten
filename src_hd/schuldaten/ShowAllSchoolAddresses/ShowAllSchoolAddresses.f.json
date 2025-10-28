@@ -1,0 +1,392 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/form/12.0.6/form.json",
+  "id" : "66b19c46-8d18-4da8-ad5a-72c22c6b5611",
+  "components" : [ {
+    "cid" : "panel775",
+    "type" : "Panel",
+    "config" : {
+      "components" : [ {
+        "cid" : "fieldset77714",
+        "type" : "Fieldset",
+        "config" : {
+          "components" : [ {
+            "cid" : "layout77744",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "panel77752",
+                "type" : "Panel",
+                "config" : {
+                  "components" : [ {
+                    "cid" : "panel77748",
+                    "type" : "Panel",
+                    "config" : {
+                      "components" : [ {
+                        "cid" : "text77756",
+                        "type" : "Text",
+                        "config" : {
+                          "content" : "Bei der Eingabe eines Bestandteils kann man ein ^ voran stellen oder hinten anhängen. In dem Fall wird nach Einträgen gesucht, die mit dem Bestandteil starten bzw. enden."
+                        }
+                      }, {
+                        "cid" : "input77755",
+                        "type" : "Input",
+                        "config" : {
+                          "label" : "Bestandteil der Schulnummer",
+                          "value" : "#{data.filterOptions.nameOrNumberFilter.filterNumberPart}"
+                        }
+                      }, {
+                        "cid" : "input77750",
+                        "type" : "Input",
+                        "config" : {
+                          "label" : "Bestandteil des Names",
+                          "value" : "#{data.filterOptions.nameOrNumberFilter.filterNamePart}"
+                        }
+                      } ],
+                      "title" : "Einschränkung per Name oder Schulnummer",
+                      "collapsible" : true,
+                      "collapsed" : true
+                    }
+                  }, {
+                    "cid" : "panel77731",
+                    "type" : "Panel",
+                    "config" : {
+                      "components" : [ {
+                        "cid" : "text77741",
+                        "type" : "Text",
+                        "config" : {
+                          "content" : "Hier kann man nach Städten und Gemeinden filtern. "
+                        }
+                      }, {
+                        "cid" : "layout77727",
+                        "type" : "Layout",
+                        "config" : {
+                          "components" : [ {
+                            "cid" : "checkbox77724",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Altenbeken') lt '0'}",
+                              "label" : "Altenbeken",
+                              "selected" : "#{data.filterOptions.cityFilter.altenbeken}"
+                            }
+                          }, {
+                            "cid" : "checkbox77728",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Bad Lippspringe') lt '0'}",
+                              "label" : "Bad Lippspringe",
+                              "selected" : "#{data.filterOptions.cityFilter.baLi}"
+                            }
+                          }, {
+                            "cid" : "checkbox77729",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Bad Wünnenberg') lt '0'}",
+                              "label" : "Bad Wünnenberg",
+                              "selected" : "#{data.filterOptions.cityFilter.baWue}"
+                            }
+                          }, {
+                            "cid" : "checkbox77733",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Borchen') lt '0'}",
+                              "label" : "Borchen",
+                              "selected" : "#{data.filterOptions.cityFilter.borchen}"
+                            }
+                          }, {
+                            "cid" : "checkbox77734",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Büren') lt '0'}",
+                              "label" : "Büren",
+                              "selected" : "#{data.filterOptions.cityFilter.bueren}"
+                            }
+                          }, {
+                            "cid" : "checkbox77730",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Delbrück') lt '0'}",
+                              "label" : "Delbrück",
+                              "selected" : "#{data.filterOptions.cityFilter.delbrueck}"
+                            }
+                          }, {
+                            "cid" : "checkbox77735",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Hövelhof') lt '0'}",
+                              "label" : "Hövelhof",
+                              "selected" : "#{data.filterOptions.cityFilter.hoevelhof}"
+                            }
+                          }, {
+                            "cid" : "checkbox77737",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Lichtenau') lt '0'}",
+                              "label" : "Lichtenau",
+                              "selected" : "#{data.filterOptions.cityFilter.lichtenau}"
+                            }
+                          }, {
+                            "cid" : "checkbox77738",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Paderborn') lt '0'}",
+                              "label" : "Paderborn",
+                              "selected" : "#{data.filterOptions.cityFilter.paderborn}"
+                            }
+                          }, {
+                            "cid" : "checkbox77736",
+                            "type" : "Checkbox",
+                            "config" : {
+                              "disabled" : "#{data.filterOptions.cityFilter.availableList.indexOf('Salzkotten') lt '0'}",
+                              "label" : "Salzkotten",
+                              "selected" : "#{data.filterOptions.cityFilter.salzkotten}"
+                            }
+                          } ],
+                          "gridVariant" : "FREE",
+                          "justifyContent" : "SPACE_BETWEEN"
+                        }
+                      }, {
+                        "cid" : "layout77746",
+                        "type" : "Layout",
+                        "config" : {
+                          "components" : [ {
+                            "cid" : "button77745",
+                            "type" : "Button",
+                            "config" : {
+                              "name" : "Alle auswählen / abwählen",
+                              "action" : "#{logic.selectAllCities(true)}",
+                              "style" : "OUTLINED",
+                              "rounded" : true,
+                              "icon" : "si si-check-double-1"
+                            }
+                          } ],
+                          "type" : "FLEX",
+                          "justifyContent" : "END"
+                        }
+                      } ],
+                      "title" : "Stadt / Gemeinde",
+                      "collapsible" : true,
+                      "collapsed" : true
+                    }
+                  } ]
+                }
+              }, {
+                "cid" : "panel77753",
+                "type" : "Panel",
+                "config" : {
+                  "components" : [ {
+                    "cid" : "panel77749",
+                    "type" : "Panel",
+                    "config" : {
+                      "components" : [ {
+                        "cid" : "text77757",
+                        "type" : "Text",
+                        "config" : {
+                          "content" : "Bei der Eingabe eines Bestandteils kann man ein ^ voran stellen oder hinten anhängen. In dem Fall wird nach Einträgen gesucht, die mit dem Bestandteil starten bzw. enden."
+                        }
+                      }, {
+                        "cid" : "input77754",
+                        "type" : "Input",
+                        "config" : {
+                          "label" : "Bestandteils des Straßennamens",
+                          "value" : "#{data.filterOptions.addressFilter.filterAddressPart}"
+                        }
+                      }, {
+                        "cid" : "select77751",
+                        "type" : "Select",
+                        "config" : {
+                          "disabled" : "#{data.filterOptions.addressFilter.filterAddressList.size() lt '2'}",
+                          "dynamicItemsList" : "#{data.filterOptions.addressFilter.filterAddressList}",
+                          "label" : "Auswahl einer Adresse eines Schulstandortes",
+                          "value" : "#{data.filterOptions.addressFilter.filterAddressListChoice}"
+                        }
+                      } ],
+                      "title" : "Einschränkung per Adresse",
+                      "collapsible" : true,
+                      "collapsed" : true
+                    }
+                  }, {
+                    "cid" : "panel77732",
+                    "type" : "Panel",
+                    "config" : {
+                      "components" : [ {
+                        "cid" : "select77758",
+                        "type" : "Select",
+                        "config" : {
+                          "disabled" : "#{data.filterOptions.miscellaneousFilter.filterKindList.size() lt '2'}",
+                          "dynamicItemsList" : "#{data.filterOptions.miscellaneousFilter.filterKindList}",
+                          "label" : "Schulform",
+                          "value" : "#{data.filterOptions.miscellaneousFilter.filterKindListChoice}"
+                        }
+                      }, {
+                        "cid" : "select77747",
+                        "type" : "Select",
+                        "config" : {
+                          "disabled" : "#{data.filterOptions.miscellaneousFilter.filterGemLernList.size() lt '2'}",
+                          "dynamicItemsList" : "#{data.filterOptions.miscellaneousFilter.filterGemLernList}",
+                          "label" : "Gemeinsamen Lernen",
+                          "value" : "#{data.filterOptions.miscellaneousFilter.filterGemLernListChoice}"
+                        }
+                      }, {
+                        "cid" : "select77718",
+                        "type" : "Select",
+                        "config" : {
+                          "disabled" : "#{data.filterOptions.miscellaneousFilter.filterPraktikumList.size() lt '2'}",
+                          "dynamicItemsList" : "#{data.filterOptions.miscellaneousFilter.filterPraktikumList}",
+                          "label" : "Praktikumskoordinierung",
+                          "value" : "#{data.filterOptions.miscellaneousFilter.filterPraktikumListChoice}"
+                        }
+                      } ],
+                      "title" : "Schulform / Gemeinsamen Lernens / Praktikumskoordinierung",
+                      "collapsible" : true,
+                      "collapsed" : true
+                    }
+                  } ]
+                }
+              } ]
+            }
+          }, {
+            "cid" : "layout77719",
+            "type" : "Layout",
+            "config" : {
+              "components" : [ {
+                "cid" : "button77720",
+                "type" : "Button",
+                "config" : {
+                  "lgSpan" : "2",
+                  "name" : "Filter anwenden",
+                  "action" : "#{logic.applyFilter}"
+                }
+              }, {
+                "cid" : "button77740",
+                "type" : "Button",
+                "config" : {
+                  "lgSpan" : "2",
+                  "name" : "Filter zurücksetzen",
+                  "action" : "#{logic.clearFilter}"
+                }
+              } ],
+              "type" : "FLEX",
+              "gridVariant" : "FREE",
+              "justifyContent" : "END"
+            }
+          } ],
+          "legend" : "FILTER für angezeige Schulstandorte setzen",
+          "collapsible" : true
+        }
+      }, {
+        "cid" : "text77743",
+        "type" : "Text",
+        "config" : {
+          "lgSpan" : "8",
+          "content" : "Gesamtzahl der gefilterten Schulstandorte: #{data.listFilterSize}"
+        }
+      }, {
+        "cid" : "datatable772",
+        "type" : "DataTable",
+        "config" : {
+          "components" : [ {
+            "cid" : "datatablecolumn771",
+            "type" : "DataTableColumn",
+            "config" : {
+              "header" : "Name",
+              "value" : "name",
+              "sortable" : true
+            }
+          }, {
+            "cid" : "datatablecolumn773",
+            "type" : "DataTableColumn",
+            "config" : {
+              "header" : "Haupt-/Nebenstandort",
+              "value" : "art_lang",
+              "sortable" : true
+            }
+          }, {
+            "cid" : "datatablecolumn775",
+            "type" : "DataTableColumn",
+            "config" : {
+              "header" : "Straße + Hausnummer",
+              "value" : "str_hnr",
+              "sortable" : true
+            }
+          }, {
+            "cid" : "datatablecolumn777",
+            "type" : "DataTableColumn",
+            "config" : {
+              "header" : "Ort",
+              "value" : "plz_ort",
+              "sortable" : true
+            }
+          }, {
+            "cid" : "datatablecolumn779",
+            "type" : "DataTableColumn",
+            "config" : {
+              "header" : "Schulform",
+              "value" : "schulform",
+              "sortable" : true
+            }
+          }, {
+            "cid" : "datatablecolumn7751",
+            "type" : "DataTableColumn",
+            "config" : {
+              "components" : [ {
+                "cid" : "button77723",
+                "type" : "Button",
+                "config" : {
+                  "action" : "#{logic.openEditAddress(row.dtoSa.adress_id)}",
+                  "style" : "OUTLINED",
+                  "icon" : "si si-pencil"
+                }
+              }, {
+                "cid" : "button77721",
+                "type" : "Button",
+                "config" : {
+                  "action" : "#{logic.openEditCp(row.dtoSa.adress_id)}",
+                  "style" : "OUTLINED",
+                  "icon" : "si si-single-neutral-actions"
+                }
+              } ],
+              "asActionColumn" : true,
+              "actionButtonAlignment" : "CENTER"
+            }
+          } ],
+          "value" : "#{data.uiEditAddressDtoListFiltered}",
+          "paginator" : true,
+          "maxRows" : "10"
+        }
+      }, {
+        "cid" : "text77716",
+        "type" : "Text",
+        "config" : {
+          "lgSpan" : "8",
+          "content" : "Gesamtzahl der gefilterten Schulstandorte: #{data.listFilterSize}"
+        }
+      } ]
+    }
+  }, {
+    "cid" : "checkbox77761",
+    "type" : "Checkbox",
+    "config" : {
+      "label" : "Fehler in FME auslösen",
+      "selected" : "#{data.debugFME}"
+    }
+  }, {
+    "cid" : "textarea77760",
+    "type" : "Textarea",
+    "config" : {
+      "visible" : "#{not empty data.restResponseMessage}",
+      "disabled" : "#{true}",
+      "label" : "Fehlermeldung",
+      "value" : "#{data.restResponseMessage}",
+      "rows" : "5"
+    }
+  }, {
+    "cid" : "button77759",
+    "type" : "Button",
+    "config" : {
+      "name" : "Änderungen in die Zentrale Schuldatenhaltung übernehmen",
+      "action" : "#{logic.exit_save()}",
+      "variant" : "SUCCESS",
+      "icon" : "si si-floppy-disk"
+    }
+  } ]
+}

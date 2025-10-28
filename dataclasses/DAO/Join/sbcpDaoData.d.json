@@ -1,0 +1,34 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "sbcpDaoData",
+  "namespace" : "DAO.Join",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "daoCp",
+    "type" : "modell.data.ContactPerson"
+  }, {
+    "name" : "daoSbcpList",
+    "type" : "List<modell.join.SchoolBoard_ContactPerson>"
+  }, {
+    "name" : "daoError",
+    "type" : "ch.ivyteam.ivy.bpm.error.BpmError"
+  }, {
+    "name" : "daoErrorSummary",
+    "type" : "String"
+  }, {
+    "name" : "daoErrorDetails",
+    "type" : "String"
+  }, {
+    "name" : "daoErrorCode",
+    "type" : "Integer"
+  }, {
+    "name" : "daoSbcp",
+    "type" : "modell.join.SchoolBoard_ContactPerson"
+  }, {
+    "name" : "daoSuccess",
+    "type" : "Boolean"
+  }, {
+    "name" : "daoErrorDetailsList",
+    "type" : "List<java.lang.Throwable>"
+  } ]
+}

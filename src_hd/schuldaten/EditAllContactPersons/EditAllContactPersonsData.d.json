@@ -1,0 +1,27 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "EditAllContactPersonsData",
+  "namespace" : "schuldaten.EditAllContactPersons",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "uiCpList",
+    "type" : "List<modell.data.ContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAnsp_id",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAdress_id",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiCpListDelete",
+    "type" : "List<modell.data.ContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiDtoeACPList",
+    "type" : "List<DTO.EditAddressContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  } ]
+}

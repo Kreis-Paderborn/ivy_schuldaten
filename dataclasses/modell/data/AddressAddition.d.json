@@ -1,0 +1,134 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "AddressAddition",
+  "namespace" : "modell.data",
+  "isBusinessCaseData" : false,
+  "entity" : {
+    "tableName" : "kr_pb_sd_AddressAddition"
+  },
+  "fields" : [ {
+    "name" : "adress_id",
+    "type" : "String",
+    "comment" : "Alias: ID der Adressen aus NRW-Daten",
+    "modifiers" : [ "PERSISTENT", "ID" ],
+    "entity" : {
+      "databaseFieldLength" : "8",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "gehzeit_jn",
+    "type" : "String",
+    "comment" : "Alias: In Gehzeitanalyse enthalten (j/n)\n\n\"j\" oder \"n\" als Kriterium für Flüchtlingszuordnung",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "1",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "adres_schl",
+    "type" : "String",
+    "comment" : "Alias: Schlüssel der Adresse\n\nHieraus ergibt sich die Koordinate",
+    "modifiers" : [ "PERSISTENT", "NOT_NULLABLE" ],
+    "entity" : {
+      "databaseFieldLength" : "20",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "bemerkung",
+    "type" : "String",
+    "comment" : "Alias: Bemerkungen\n\ninteres Feld für unstrukturierte Informationen",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "2000",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "tel_vorw_s",
+    "type" : "Integer",
+    "comment" : "Alias: Telefonvorwahl (Schule)",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "telefon_s",
+    "type" : "Integer",
+    "comment" : "Alias: Telefon (Schule)",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "fax_vorw_s",
+    "type" : "Integer",
+    "comment" : "Alias: Faxvorwahl (Schule)",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "fax_s",
+    "type" : "Integer",
+    "comment" : "Alias: Fax (Schule)",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "e_mail_s",
+    "type" : "String",
+    "comment" : "Alias: E-Mail ((Schule)",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "75",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "x_erf_am",
+    "type" : "Date",
+    "comment" : "Alias: Erfasst am\n\ninternes, technisches Feld",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "x_erf_von",
+    "type" : "String",
+    "comment" : "Alias: Erfasst von\n\ninternes, technisches Feld",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "30",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "x_ff_am",
+    "type" : "Date",
+    "comment" : "Alias: Fortgeführt am\n\ninternes, technisches Feld",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "x_ff_von",
+    "type" : "String",
+    "comment" : "Alias: Fortgeführt von\n\ninternes, technisches Feld",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "30",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  } ]
+}

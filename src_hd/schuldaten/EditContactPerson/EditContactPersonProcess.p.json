@@ -1,0 +1,279 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/12.0.0/process.json",
+  "id" : "198F536B89FB935B",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "schuldaten.EditContactPerson.EditContactPersonData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(String,String)",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "ansp_id", "type" : "String", "desc" : "" },
+            { "name" : "adress_id", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.uiAdress_id" : "param.adress_id",
+            "out.uiAnsp_id" : "param.ansp_id"
+          }
+        },
+        "guid" : "198F536B8A6F6FA0"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 992, "y" : 64 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "198F536B8A9B5737"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f5", "to" : "f19" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 680, "y" : 160 },
+        "labelOffset" : { "x" : 10, "y" : 30 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "SubProcessCall",
+      "name" : "Get AddressAddition",
+      "config" : {
+        "processCall" : "DAO/Data/aaDao:getBy(String)",
+        "call" : {
+          "map" : {
+            "param.adress_id" : "in.uiAdress_id"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAa" : "result.daoAa"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f8", "color" : "default" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "SubProcessCall",
+      "name" : "Get ContactPerson",
+      "config" : {
+        "processCall" : "DAO/Data/cpDao:getByAnsprechID(String)",
+        "call" : {
+          "map" : {
+            "param.daoAnsprechID" : "in.uiAnsp_id"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiCp" : "result.daoCp"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 384, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f21", "color" : "default" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "Script",
+      "name" : "Create Relationship Tables",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import sun.invoke.empty.Empty;",
+            "import modell.join.AddressAddition_LanguageTeacher;",
+            "import modell.join.AddressAddition_ContactPerson;",
+            "",
+            "// Noch einzufügen: Unterscheidung nach Berechtigung",
+            "ivy.log.info(in.uiAaCp);",
+            "",
+            "if(in.uiAaCp.toString() == \"\"){",
+            "  in.uiAaCp = new AddressAddition_ContactPerson();",
+            "  in.uiAaCp.setAnsp_id(in.uiCp);",
+            "  in.uiAaCp.setAdress_id(in.uiAa);",
+            "}",
+            "// Noch einzufügen: Unterscheidung nach Berechtigung",
+            "if(in.uiAaLt.toString()== \"\"){",
+            "in.uiAaLt = new AddressAddition_LanguageTeacher();",
+            "in.uiAaLt.setAnsp_id(in.uiCp);",
+            "in.uiAalt.setAdress_id(in.uiAa);",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 864, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "Alternative",
+      "config" : {
+        "conditions" : {
+          "f18" : "!in.uiAaLt.sprache.isEmpty()",
+          "f15" : "!in.uiAaCp.ansp_rolle.isEmpty()"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 352, "y" : 160 },
+        "labelOffset" : { "x" : 14, "y" : 34 }
+      },
+      "connect" : [
+        { "id" : "f15", "to" : "f14", "via" : [ { "x" : 352, "y" : 264 } ] },
+        { "id" : "f18", "to" : "f17" }
+      ]
+    }, {
+      "id" : "f14",
+      "type" : "SubProcessCall",
+      "name" : "Save AddressAddition ContactPerson",
+      "config" : {
+        "processCall" : "DAO/Join/aacpDao:save(modell.join.AddressAddition_ContactPerson)",
+        "call" : {
+          "map" : {
+            "param.daoAaCp" : "in.uiAaCp"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 264 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f4", "via" : [ { "x" : 608, "y" : 264 }, { "x" : 608, "y" : 160 } ] }
+      ]
+    }, {
+      "id" : "f17",
+      "type" : "SubProcessCall",
+      "name" : "Save AddressAddition LanguageTeacher",
+      "config" : {
+        "processCall" : "DAO/Join/aaltDao:save(modell.join.AddressAddition_LanguageTeacher)",
+        "call" : {
+          "map" : {
+            "param.daoAaLt" : "in.uiAaLt"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f19",
+      "type" : "SubProcessCall",
+      "name" : "Save ContactPerson",
+      "config" : {
+        "processCall" : "DAO/Data/cpDao:save(modell.data.ContactPerson)",
+        "call" : {
+          "map" : {
+            "param.daoCp" : "in.uiCp"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f20", "to" : "f12", "color" : "default" }
+      ]
+    }, {
+      "id" : "f21",
+      "type" : "SubProcessCall",
+      "name" : "Get AddressAddition Contact Person",
+      "config" : {
+        "processCall" : "DAO/Join/aacpDao:getBy(modell.data.ContactPerson,modell.data.AddressAddition)",
+        "call" : {
+          "map" : {
+            "param.daoCp" : "in.uiCp",
+            "param.daoAa" : "in.uiAa"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f25",
+          "type" : "ErrorBoundaryEvent",
+          "visual" : {
+            "at" : { "x" : 576, "y" : 104 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f26", "to" : "f23" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f22", "to" : "f23", "color" : "default" }
+      ]
+    }, {
+      "id" : "f23",
+      "type" : "SubProcessCall",
+      "name" : "Get AddressAddition LanguageTeacher",
+      "config" : {
+        "processCall" : "DAO/Join/aaltDao:getBy(modell.data.ContactPerson,modell.data.AddressAddition)",
+        "call" : {
+          "map" : {
+            "param.daoCp" : "in.uiCp",
+            "param.daoAa" : "in.uiAa"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.uiAaLt" : "result.daoAaLt"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 704, "y" : 64 }
+      },
+      "boundaries" : [ {
+          "id" : "f27",
+          "type" : "ErrorBoundaryEvent",
+          "visual" : {
+            "at" : { "x" : 736, "y" : 104 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f28", "to" : "f10" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f24", "to" : "f10", "color" : "default" }
+      ]
+    } ]
+}

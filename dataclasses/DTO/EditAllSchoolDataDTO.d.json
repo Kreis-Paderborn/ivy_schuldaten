@@ -1,0 +1,19 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "EditAllSchoolDataDTO",
+  "namespace" : "DTO",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "dtoSm",
+    "type" : "modell.data.SchoolMaster"
+  }, {
+    "name" : "dtoMa",
+    "type" : "modell.data.MasterAddition"
+  }, {
+    "name" : "dtoAddressList",
+    "type" : "List<DTO.EditAddressDto>"
+  }, {
+    "name" : "dtoSchoolLevelList",
+    "type" : "List<modell.data.SchoolLevel>"
+  } ]
+}

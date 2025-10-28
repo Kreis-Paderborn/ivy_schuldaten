@@ -1,0 +1,372 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/12.0.0/process.json",
+  "id" : "1986456202AEE499",
+  "config" : {
+    "data" : "schuldaten.StartsData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start_fix",
+      "config" : {
+        "signature" : "start",
+        "request" : {
+          "name" : "Einstiegspunkt SCHULDATEN fix"
+        },
+        "permission" : {
+          "anonymous" : false,
+          "role" : "SD_Start_DEV"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "DialogCall",
+      "config" : {
+        "dialog" : "schuldaten.EditSchoolAddressData:editSchoolAdress(String)",
+        "call" : {
+          "map" : {
+            "param.addressID" : "\"124746-0\""
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f10",
+      "type" : "RequestStart",
+      "name" : "start_param",
+      "config" : {
+        "signature" : "start_param",
+        "input" : {
+          "params" : [
+            { "name" : "addressID", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.addressID" : "param.addressID"
+          }
+        },
+        "request" : {
+          "name" : "Einstiegspunkt SCHULDATEN mit Parameter addressID"
+        },
+        "permission" : {
+          "anonymous" : false,
+          "role" : "SD_Start_DEV"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 200 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "DialogCall",
+      "config" : {
+        "dialog" : "schuldaten.EditSchoolAddressData:editSchoolAdress(String)",
+        "call" : {
+          "map" : {
+            "param.addressID" : "in.addressID"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 200 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f12", "color" : "default" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 200 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f5",
+      "type" : "RequestStart",
+      "name" : "start_overview",
+      "config" : {
+        "signature" : "start_overview",
+        "input" : {
+          "params" : [
+            { "name" : "schulnummer_teil", "type" : "Integer", "desc" : "" },
+            { "name" : "name_teil", "type" : "String", "desc" : "" },
+            { "name" : "gemeinde_liste", "type" : "String", "desc" : "" },
+            { "name" : "gem_lernen", "type" : "String", "desc" : "" }
+          ],
+          "map" : { },
+          "code" : [
+            "import DTO.filter.AllSchoolAdressFilterDto;",
+            "import DTO.filter.NameOrNumberFilterDto;",
+            "import DTO.filter.MiscellaneousFilterDto;",
+            "",
+            "NameOrNumberFilterDto nonf = new NameOrNumberFilterDto();",
+            "if (param.schulnummer_teil != 0) {",
+            "  nonf.filterNumberPart = param.schulnummer_teil.toString();",
+            "}",
+            "nonf.filterNamePart = param.name_teil;",
+            "",
+            "MiscellaneousFilterDto mf = new MiscellaneousFilterDto();",
+            "if (param.gem_lernen == \"true\") {",
+            "  mf.filterGemLernListChoice = \"Ja, die Schule ist EINE Schule des Gemeinsamen Lernens\";",
+            "}",
+            "else if (param.gem_lernen == \"false\") {",
+            "  mf.filterGemLernListChoice = \"Nein, die Schule ist KEINE Schule des Gemeinsamen Lernens\";",
+            "}",
+            "",
+            "AllSchoolAdressFilterDto asaf = new AllSchoolAdressFilterDto();",
+            "asaf.nameOrNumberFilter = nonf;",
+            "asaf.miscellaneousFilter = mf;",
+            "",
+            "asaf.nameOrNumberFilter;",
+            "out.addressFilter = asaf;"
+          ]
+        },
+        "request" : {
+          "name" : "Übersicht über alle Schulenstandorte"
+        },
+        "permission" : {
+          "anonymous" : false,
+          "role" : "SD_Start"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 520 }
+      },
+      "connect" : [
+        { "id" : "f7", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "DialogCall",
+      "name" : "Call Show all SchoolAddresses",
+      "config" : {
+        "dialog" : "schuldaten.ShowAllSchoolAddresses:start(DTO.filter.AllSchoolAdressFilterDto)",
+        "call" : {
+          "map" : {
+            "param.addressFilter" : "in.addressFilter"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.addressFilter" : "result.addressFilter",
+            "out.addressID" : "result.addressID",
+            "out.ansp_id" : "\"\"",
+            "out.dtoACPList" : "in.dtoACPList.clear()",
+            "out.editCp" : "result.editCp",
+            "out.editLocation" : "result.editLocation"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 520 },
+        "size" : { "width" : 144, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "Alternative",
+      "config" : {
+        "conditions" : {
+          "f25" : "in.editCp && !in.addressID.isEmpty()",
+          "f16" : "in.editLocation && !in.addressID.isEmpty()",
+          "f18" : ""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 520 },
+        "labelOffset" : { "x" : 14, "y" : 34 }
+      },
+      "connect" : [
+        { "id" : "f16", "to" : "f17" },
+        { "id" : "f18", "to" : "f15" },
+        { "id" : "f25", "to" : "f24" }
+      ]
+    }, {
+      "id" : "f15",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 736, "y" : 520 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f17",
+      "type" : "DialogCall",
+      "name" : "Call EditSchool Location",
+      "config" : {
+        "dialog" : "schuldaten.EditSchoolAddressData:editSchoolAdress(String)",
+        "call" : {
+          "map" : {
+            "param.addressID" : "in.addressID"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 616 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f6", "via" : [ { "x" : 288, "y" : 616 } ] }
+      ]
+    }, {
+      "id" : "f20",
+      "type" : "Alternative",
+      "config" : {
+        "conditions" : {
+          "f23" : "!in.addressID.isEmpty()",
+          "f21" : ""
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 352, "y" : 448 },
+        "labelOffset" : { "x" : 14, "y" : 34 }
+      },
+      "connect" : [
+        { "id" : "f21", "to" : "f6", "via" : [ { "x" : 288, "y" : 448 } ], "color" : "default" },
+        { "id" : "f23", "to" : "f22" }
+      ]
+    }, {
+      "id" : "f22",
+      "type" : "DialogCall",
+      "name" : "Call Edit AllContactPerson",
+      "config" : {
+        "dialog" : "schuldaten.EditAllContactPersons:start(String,List<DTO.EditAddressContactPerson>)",
+        "call" : {
+          "map" : {
+            "param.adress_id" : "in.addressID",
+            "param.dtoeACPList" : "in.dtoACPList"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.addressID" : "result.adress_id",
+            "out.ansp_id" : "result.ansp_id"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 352, "y" : 320 },
+        "size" : { "width" : 144, "height" : 62 }
+      },
+      "connect" : [
+        { "id" : "f27", "to" : "f24", "via" : [ { "x" : 480, "y" : 320 } ] }
+      ]
+    }, {
+      "id" : "f24",
+      "type" : "DialogCall",
+      "name" : "Call EditSchool ContactPerson",
+      "config" : {
+        "dialog" : "schuldaten.EditSchoolContactPersons:start(String,String,List<DTO.EditAddressContactPerson>)",
+        "call" : {
+          "map" : {
+            "param.uiAdress_id" : "in.addressID",
+            "param.ansp_id" : "in.ansp_id",
+            "param.eACPList" : "in.dtoACPList"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.addressID" : "result.adress_id",
+            "out.dtoACPList" : "result.eACP"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 480, "y" : 448 }
+      },
+      "connect" : [
+        { "id" : "f26", "to" : "f20" }
+      ]
+    }, {
+      "id" : "f28",
+      "type" : "RequestStart",
+      "name" : "InitiateReflist",
+      "config" : {
+        "signature" : "InitiateReflist",
+        "permission" : {
+          "anonymous" : false,
+          "role" : "SD_Start_DEV"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 744 }
+      },
+      "connect" : [
+        { "id" : "f30", "to" : "f29" }
+      ]
+    }, {
+      "id" : "f29",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import Reflisten.CpRollen;",
+            "import modell.data.ContactPerson;",
+            "",
+            "String query = \"delete from CpRollen cpr\";",
+            "ivy.persistence.PM.createQuery(query).executeUpdate();",
+            "",
+            "List<CpRollen> reflisteRollen = new List<CpRollen>();",
+            "",
+            "CpRollen var1 = new CpRollen();",
+            "var1.setRolle(\"Schulleitung\");",
+            "reflisteRollen.add(var1);",
+            "",
+            "",
+            "var1 = new CpRollen();",
+            "var1.setRolle(\"stellv. Schulleitung\");",
+            "reflisteRollen.add(var1);",
+            "",
+            "",
+            "var1 = new CpRollen();",
+            "var1.setRolle(\"Schulsozialarbeiter/in\");",
+            "reflisteRollen.add(var1);",
+            "",
+            "var1 = new CpRollen();",
+            "var1.setRolle(\"HSU-Lehrkraft\");",
+            "reflisteRollen.add(var1);",
+            "",
+            "for (CpRollen cp : reflisteRollen) {",
+            "  ivy.persistence.PM.merge(cp);",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 744 }
+      },
+      "connect" : [
+        { "id" : "f32", "to" : "f31" }
+      ]
+    }, {
+      "id" : "f31",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 480, "y" : 744 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    } ]
+}

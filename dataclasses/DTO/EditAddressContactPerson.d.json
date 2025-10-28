@@ -1,0 +1,28 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "EditAddressContactPerson",
+  "namespace" : "DTO",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "dtoCp",
+    "type" : "modell.data.ContactPerson"
+  }, {
+    "name" : "rolle",
+    "type" : "String"
+  }, {
+    "name" : "dtoAaCp",
+    "type" : "modell.join.AddressAddition_ContactPerson"
+  }, {
+    "name" : "dtoAaLt",
+    "type" : "modell.join.AddressAddition_LanguageTeacher"
+  }, {
+    "name" : "dtoSbCp",
+    "type" : "modell.join.SchoolBoard_ContactPerson"
+  }, {
+    "name" : "dtoCpZusammenfassung",
+    "type" : "String"
+  }, {
+    "name" : "dtoNewElement",
+    "type" : "Boolean"
+  } ]
+}

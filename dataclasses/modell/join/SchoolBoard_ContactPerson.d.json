@@ -1,0 +1,98 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "SchoolBoard_ContactPerson",
+  "namespace" : "modell.join",
+  "isBusinessCaseData" : false,
+  "entity" : {
+    "tableName" : "kr_pb_sd_SchoolBoard_ContactPerson"
+  },
+  "fields" : [ {
+    "name" : "traeger_nr",
+    "type" : "modell.data.SchoolBoard",
+    "comment" : "Alias: Traegernummer",
+    "modifiers" : [ "PERSISTENT", "NOT_NULLABLE", "UNIQUE" ],
+    "entity" : {
+      "association" : "ONE_TO_ONE",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "ansp_id",
+    "type" : "modell.data.ContactPerson",
+    "comment" : "Alias: ID der Ansprechperson",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "31",
+      "association" : "ONE_TO_ONE",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "teilnam_ak",
+    "type" : "String",
+    "comment" : "Alias: Teilnahme am AK Schulträger (j/n)",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "4",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "e_mail_t",
+    "type" : "String",
+    "comment" : "Alias: E-Mail (Träger)",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "75",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "id",
+    "type" : "Integer",
+    "comment" : "Alias: id",
+    "modifiers" : [ "PERSISTENT", "ID", "GENERATED" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "x_erf_am",
+    "type" : "Date",
+    "comment" : "Alias: Erfasst am\n\ninternes, technisches Feld",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "x_erf_von",
+    "type" : "String",
+    "comment" : "Alias: Erfasst von\n\ninternes, technisches Feld",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "30",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "x_ff_am",
+    "type" : "Date",
+    "comment" : "Alias: Fortgeführt am\n\ninternes, technisches Feld",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  }, {
+    "name" : "x_ff_von",
+    "type" : "String",
+    "comment" : "Alias: Fortgeführt von\n\ninternes, technisches Feld",
+    "modifiers" : [ "PERSISTENT" ],
+    "entity" : {
+      "databaseFieldLength" : "30",
+      "cascadeTypes" : [ "PERSIST", "MERGE" ],
+      "orphanRemoval" : false
+    }
+  } ]
+}

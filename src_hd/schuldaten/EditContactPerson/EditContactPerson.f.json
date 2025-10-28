@@ -1,0 +1,176 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/form/12.0.6/form.json",
+  "id" : "7612d380-59a6-45e7-8bd1-252839461d6f",
+  "components" : [ {
+    "cid" : "fieldset109",
+    "type" : "Fieldset",
+    "config" : {
+      "components" : [ {
+        "cid" : "layout108",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "input95",
+            "type" : "Input",
+            "config" : {
+              "label" : "Anrede",
+              "value" : "#{data.uiCp.anrede}"
+            }
+          }, {
+            "cid" : "input103",
+            "type" : "Input",
+            "config" : {
+              "label" : "Titel",
+              "value" : "#{data.uiCp.titel}"
+            }
+          }, {
+            "cid" : "input104",
+            "type" : "Input",
+            "config" : {
+              "label" : "Vorname",
+              "value" : "#{data.uiCp.vorname}"
+            }
+          }, {
+            "cid" : "input100",
+            "type" : "Input",
+            "config" : {
+              "label" : "Nachname",
+              "value" : "#{data.uiCp.nachname}"
+            }
+          }, {
+            "cid" : "input106",
+            "type" : "Input",
+            "config" : {
+              "label" : "Vorw_tel_d",
+              "value" : "#{data.uiCp.vorw_tel_d}",
+              "type" : "NUMBER"
+            }
+          }, {
+            "cid" : "input101",
+            "type" : "Input",
+            "config" : {
+              "label" : "Tel_dienst",
+              "value" : "#{data.uiCp.tel_dienst}",
+              "type" : "NUMBER"
+            }
+          }, {
+            "cid" : "input98",
+            "type" : "Input",
+            "config" : {
+              "label" : "E_mail_a",
+              "value" : "#{data.uiCp.e_mail_a}"
+            }
+          }, {
+            "cid" : "input97",
+            "type" : "Input",
+            "config" : {
+              "label" : "Bemerku_a",
+              "value" : "#{data.uiCp.bemerku_a}"
+            }
+          }, {
+            "cid" : "input105",
+            "type" : "Input",
+            "config" : {
+              "label" : "Vorw_mob_p",
+              "value" : "#{data.uiCp.vorw_mob_p}",
+              "type" : "NUMBER"
+            }
+          }, {
+            "cid" : "input99",
+            "type" : "Input",
+            "config" : {
+              "label" : "Mobil_priv",
+              "value" : "#{data.uiCp.mobil_priv}",
+              "type" : "NUMBER"
+            }
+          }, {
+            "cid" : "input107",
+            "type" : "Input",
+            "config" : {
+              "label" : "Vorw_tel_p",
+              "value" : "#{data.uiCp.vorw_tel_p}",
+              "type" : "NUMBER"
+            }
+          }, {
+            "cid" : "input102",
+            "type" : "Input",
+            "config" : {
+              "label" : "Tel_priv",
+              "value" : "#{data.uiCp.tel_priv}",
+              "type" : "NUMBER"
+            }
+          } ]
+        }
+      } ],
+      "legend" : "Title"
+    }
+  }, {
+    "cid" : "fieldset110",
+    "type" : "Fieldset",
+    "config" : {
+      "components" : [ {
+        "cid" : "input111",
+        "type" : "Input",
+        "config" : {
+          "label" : "Rolle",
+          "value" : "#{data.uiAaCp.ansp_rolle}"
+        }
+      }, {
+        "cid" : "input112",
+        "type" : "Input",
+        "config" : {
+          "label" : "Sprache",
+          "value" : "#{data.uiAaLt.sprache}"
+        }
+      }, {
+        "cid" : "layout114",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "input113",
+            "type" : "Input",
+            "config" : {
+              "label" : "Stammschulamt",
+              "value" : "#{data.uiAaLt.st_sch_amt}"
+            }
+          }, {
+            "cid" : "input115",
+            "type" : "Input",
+            "config" : {
+              "label" : "Stammschule ",
+              "value" : "#{data.uiAaLt.st_schule}"
+            }
+          } ]
+        }
+      } ],
+      "legend" : "Title"
+    }
+  }, {
+    "cid" : "layout92",
+    "type" : "Layout",
+    "config" : {
+      "components" : [ {
+        "cid" : "button93",
+        "type" : "Button",
+        "config" : {
+          "name" : "Cancel",
+          "action" : "#{ivyWorkflowView.cancel()}",
+          "variant" : "SECONDARY",
+          "style" : "FLAT",
+          "processOnlySelf" : true
+        }
+      }, {
+        "cid" : "button94",
+        "type" : "Button",
+        "config" : {
+          "name" : "Proceed",
+          "action" : "#{logic.close}",
+          "type" : "SUBMIT",
+          "icon" : "si si-check-1"
+        }
+      } ],
+      "type" : "FLEX",
+      "justifyContent" : "END"
+    }
+  } ]
+}

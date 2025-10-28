@@ -1,0 +1,43 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "CityFilterDto",
+  "namespace" : "DTO.filter",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "altenbeken",
+    "type" : "Boolean"
+  }, {
+    "name" : "baLi",
+    "type" : "Boolean"
+  }, {
+    "name" : "baWue",
+    "type" : "Boolean"
+  }, {
+    "name" : "borchen",
+    "type" : "Boolean"
+  }, {
+    "name" : "bueren",
+    "type" : "Boolean"
+  }, {
+    "name" : "delbrueck",
+    "type" : "Boolean"
+  }, {
+    "name" : "hoevelhof",
+    "type" : "Boolean"
+  }, {
+    "name" : "lichtenau",
+    "type" : "Boolean"
+  }, {
+    "name" : "paderborn",
+    "type" : "Boolean"
+  }, {
+    "name" : "salzkotten",
+    "type" : "Boolean"
+  }, {
+    "name" : "completeFilter",
+    "type" : "List<String>"
+  }, {
+    "name" : "availableList",
+    "type" : "List<String>"
+  } ]
+}

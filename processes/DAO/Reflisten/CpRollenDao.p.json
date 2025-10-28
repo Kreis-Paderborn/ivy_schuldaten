@@ -1,0 +1,620 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/12.0.0/process.json",
+  "id" : "199052EE292F25A7",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "DAO.Reflisten.CpRollenDaoData"
+  },
+  "elements" : [ {
+      "id" : "f10",
+      "type" : "CallSubStart",
+      "name" : "getAll()",
+      "config" : {
+        "signature" : "getAll",
+        "result" : {
+          "params" : [
+            { "name" : "daoCpRolleList", "type" : "List<Reflisten.CpRollen>", "desc" : "" }
+          ],
+          "map" : {
+            "result.daoCpRolleList" : "in.daoCpRolleList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 136, "y" : 88 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f11" }
+      ]
+    }, {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "bulkAdd(CpRollenList)",
+      "config" : {
+        "signature" : "bulkAdd",
+        "input" : {
+          "params" : [
+            { "name" : "daoCpRolleList", "type" : "List<Reflisten.CpRollen>", "desc" : "" }
+          ],
+          "map" : {
+            "out.daoCpRolleList" : "param.daoCpRolleList"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "daoCpRolleList", "type" : "List<Reflisten.CpRollen>", "desc" : "" }
+          ],
+          "map" : {
+            "result.daoCpRolleList" : "in.daoCpRolleList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 136, "y" : 360 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "Script",
+      "name" : "getAll",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import Reflisten.CpRollen;",
+            "",
+            "in.daoCpRolleList = ",
+            "ivy.persistence.PM.findAll(CpRollen.class);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 328, "y" : 88 }
+      },
+      "boundaries" : [ {
+          "id" : "f20",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Abrufen aller Objekte der Klasse 'CpRollen' ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 360, "y" : 130 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f23", "to" : "f43", "via" : [ { "x" : 360, "y" : 200 } ], "color" : "red" }
+          ]
+        }, {
+          "id" : "f21",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "ivy:error:persistence",
+          "config" : {
+            "errorCode" : "ivy:error:persistence",
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Abrufen aller Objekte der Klasse 'CpRollen' ist ein Datenbank-Zugriffsfehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 296, "y" : 128 },
+            "labelOffset" : { "x" : -47, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f22", "to" : "f43", "via" : [ { "x" : 296, "y" : 200 } ], "color" : "red" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f13", "to" : "f50" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "name" : "bulkAdd",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import Reflisten.CpRollen;",
+            "",
+            "for (CpRollen CpRolle : in.daoCpRolleList) {",
+            "  ivy.persistence.PM.merge(CpRolle);",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 328, "y" : 360 }
+      },
+      "boundaries" : [ {
+          "id" : "f33",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "ivy:error:persistence",
+          "config" : {
+            "errorCode" : "ivy:error:persistence",
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Hinzufügen einer Liste von Objekten der Klasse 'CpRollen' ist ein Datenbank-Zugriffsfehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 296, "y" : 402 },
+            "labelOffset" : { "x" : -47, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f34", "to" : "f29", "via" : [ { "x" : 296, "y" : 472 } ], "color" : "red" }
+          ]
+        }, {
+          "id" : "f38",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Hinzufügen einer Liste von Objekten der Klasse 'CpRollen' ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 360, "y" : 402 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f45", "to" : "f29", "via" : [ { "x" : 360, "y" : 472 } ], "color" : "red" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f16",
+      "type" : "Script",
+      "name" : "deleteAll",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import Reflisten.CpRollen;",
+            "String query = \"delete from CpRollen CpRolle\";",
+            "ivy.persistence.PM.createQuery(query).executeUpdate();"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 328, "y" : 616 }
+      },
+      "boundaries" : [ {
+          "id" : "f35",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "ivy:error:persistence",
+          "config" : {
+            "errorCode" : "ivy:error:persistence",
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Löschen aller Objekte der Klasse 'CpRollen' ist ein Datenbank-Zugriffsfehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 296, "y" : 658 },
+            "labelOffset" : { "x" : -47, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f46", "to" : "f30", "via" : [ { "x" : 296, "y" : 728 } ], "color" : "red" }
+          ]
+        }, {
+          "id" : "f39",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Löschen aller Objekte der Klasse 'CpRollen' ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 360, "y" : 656 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f47", "to" : "f30", "via" : [ { "x" : 360, "y" : 728 } ], "color" : "red" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f19", "to" : "f17", "color" : "default" }
+      ]
+    }, {
+      "id" : "f15",
+      "type" : "CallSubStart",
+      "name" : "deleteAll()",
+      "config" : {
+        "signature" : "deleteAll"
+      },
+      "visual" : {
+        "at" : { "x" : 136, "y" : 616 }
+      },
+      "connect" : [
+        { "id" : "f18", "to" : "f16" }
+      ]
+    }, {
+      "id" : "f12",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 752, "y" : 88 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f17",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 544, "y" : 616 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 544, "y" : 360 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f43",
+      "type" : "ErrorEnd",
+      "name" : "Re-Throw in.daoError",
+      "config" : {
+        "throws" : {
+          "error" : "",
+          "cause" : "in.daoError"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 200 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f29",
+      "type" : "ErrorEnd",
+      "name" : "Re-Throw in.daoError",
+      "config" : {
+        "throws" : {
+          "error" : "",
+          "cause" : "in.daoError"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 472 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f30",
+      "type" : "ErrorEnd",
+      "name" : "Re-Throw in.daoError",
+      "config" : {
+        "throws" : {
+          "error" : "",
+          "cause" : "in.daoError"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 728 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f5",
+      "type" : "CallSubStart",
+      "name" : "save(CpRollen)",
+      "config" : {
+        "signature" : "save",
+        "input" : {
+          "params" : [
+            { "name" : "daoCpRolle", "type" : "Reflisten.CpRollen", "desc" : "" }
+          ],
+          "map" : {
+            "out.daoCpRolle" : "param.daoCpRolle"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "daoCpRolle", "type" : "Reflisten.CpRollen", "desc" : "" }
+          ],
+          "map" : {
+            "result.daoCpRolle" : "in.daoCpRolle"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 136, "y" : 880 }
+      },
+      "connect" : [
+        { "id" : "f9", "to" : "f6" }
+      ]
+    }, {
+      "id" : "f6",
+      "type" : "Script",
+      "name" : "save",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import Reflisten.CpRollen;",
+            "",
+            "in.daoCpRolle = ivy.persistence.PM.merge(in.daoCpRolle) as CpRollen;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 328, "y" : 880 }
+      },
+      "boundaries" : [ {
+          "id" : "f36",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "ivy:error:persistence",
+          "config" : {
+            "errorCode" : "ivy:error:persistence",
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Speichern eines Objektes der Klasse 'CpRollen' ist ein Datenbank-Zugriffsfehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 296, "y" : 922 },
+            "labelOffset" : { "x" : -47, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f48", "to" : "f31", "via" : [ { "x" : 296, "y" : 1000 } ], "color" : "red" }
+          ]
+        }, {
+          "id" : "f40",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Speichern eines Objektes der Klasse 'CpRollen' ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 360, "y" : 922 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f49", "to" : "f31", "via" : [ { "x" : 360, "y" : 1000 } ], "color" : "red" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f8", "to" : "f7" }
+      ]
+    }, {
+      "id" : "f7",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 544, "y" : 880 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f31",
+      "type" : "ErrorEnd",
+      "name" : "Re-Throw in.daoError",
+      "config" : {
+        "throws" : {
+          "error" : "",
+          "cause" : "in.daoError"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 1000 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f24",
+      "type" : "CallSubStart",
+      "name" : "deleteList(CpRollenList)",
+      "config" : {
+        "signature" : "deleteList",
+        "input" : {
+          "params" : [
+            { "name" : "daoCpRolleList", "type" : "List<Reflisten.CpRollen>", "desc" : "" }
+          ],
+          "map" : {
+            "out.daoCpRolleList" : "param.daoCpRolleList"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 128, "y" : 1152 }
+      },
+      "connect" : [
+        { "id" : "f27", "to" : "f25" }
+      ]
+    }, {
+      "id" : "f25",
+      "type" : "Script",
+      "name" : "deleteList",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import Reflisten.CpRollen;",
+            "for (CpRollen CpRolle : in.daoCpRolleList) {",
+            "  ivy.persistence.PM.remove(CpRolle);",
+            "}"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 328, "y" : 1152 }
+      },
+      "boundaries" : [ {
+          "id" : "f37",
+          "type" : "ErrorBoundaryEvent",
+          "name" : "ivy:error:persistence",
+          "config" : {
+            "errorCode" : "ivy:error:persistence",
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Löschen einer Liste von Objekten der Klasse 'CpRollen' ist ein Datenbank-Zugriffsfehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 304, "y" : 1194 },
+            "labelOffset" : { "x" : -47, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f44", "to" : "f32", "via" : [ { "x" : 304, "y" : 1256 } ], "color" : "red" }
+          ]
+        }, {
+          "id" : "f41",
+          "type" : "ErrorBoundaryEvent",
+          "config" : {
+            "output" : {
+              "code" : [
+                "import ch.ivyteam.ivy.bpm.error.BpmError;",
+                "import functions.Helper;",
+                "",
+                "String msg = \"Beim Löschen einer Liste von Objekten der Klasse 'CpRollen' ist ein unbekannter Fehler aufgetreten\";",
+                "",
+                "out.daoError = BpmError.create(error)",
+                "    .withAttribute(\"summary\", msg)",
+                "    .withAttribute(\"details\", Helper.getTechnicalCauseStack(error))",
+                "    .build();"
+              ]
+            }
+          },
+          "visual" : {
+            "at" : { "x" : 360, "y" : 1192 },
+            "labelOffset" : { "x" : 13, "y" : 33 }
+          },
+          "connect" : [
+            { "id" : "f42", "to" : "f32", "via" : [ { "x" : 360, "y" : 1256 } ], "color" : "red" }
+          ]
+        } ],
+      "connect" : [
+        { "id" : "f28", "to" : "f26", "color" : "default" }
+      ]
+    }, {
+      "id" : "f26",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 544, "y" : 1152 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f32",
+      "type" : "ErrorEnd",
+      "name" : "Re-Throw in.daoError",
+      "config" : {
+        "throws" : {
+          "error" : "",
+          "cause" : "in.daoError"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 1256 },
+        "labelOffset" : { "x" : 13, "y" : 33 }
+      }
+    }, {
+      "id" : "f50",
+      "type" : "Script",
+      "name" : "Reduce by Permission",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import Reflisten.CpRollen;",
+            "Boolean isFb40 = ivy.session.getSessionUser().has().role(\"2100_EDIT_FB40_SD\");",
+            "List<Reflisten.CpRollen> resultList = new List<Reflisten.CpRollen>();",
+            "",
+            "for(CpRollen cpRolle : in.daoCpRolleList){",
+            "  if (!isFb40 && cpRolle.rolle.equals(\"Schulsozialarbeiter/in\")) {",
+            "    resultList.add(cpRolle);",
+            "  }",
+            "  if (isFb40 && !cpRolle.rolle.equals(\"Schulsozialarbeiter/in\")) {",
+            "    resultList.add(cpRolle);",
+            "  }",
+            "}",
+            "out.daoCpRolleList = resultList;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 552, "y" : 88 }
+      },
+      "connect" : [
+        { "id" : "f51", "to" : "f12", "color" : "default" }
+      ]
+    } ]
+}

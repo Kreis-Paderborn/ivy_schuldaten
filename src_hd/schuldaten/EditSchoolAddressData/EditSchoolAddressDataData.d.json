@@ -1,0 +1,51 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "EditSchoolAddressDataData",
+  "namespace" : "schuldaten.EditSchoolAddressData",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "uiSmList",
+    "type" : "List<modell.data.SchoolMaster>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiMaList",
+    "type" : "List<modell.data.MasterAddition>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiSaList",
+    "type" : "List<modell.data.SchoolAddress>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiSa",
+    "type" : "modell.data.SchoolAddress",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiEditAddressDto",
+    "type" : "DTO.EditAddressDto",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAaList",
+    "type" : "List<modell.data.AddressAddition>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiSlList",
+    "type" : "List<modell.data.SchoolLevel>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiSmslList",
+    "type" : "List<modell.join.SchoolMaster_SchoolLevel>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAddressID",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiSmslDTOList",
+    "type" : "List<DTO.join.smslDTO>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAddressFilter",
+    "type" : "DTO.filter.AllSchoolAdressFilterDto",
+    "modifiers" : [ "PERSISTENT" ]
+  } ]
+}

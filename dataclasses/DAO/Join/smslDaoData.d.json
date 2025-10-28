@@ -1,0 +1,43 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "smslDaoData",
+  "namespace" : "DAO.Join",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "daoSm",
+    "type" : "modell.data.SchoolMaster"
+  }, {
+    "name" : "daoSmslList",
+    "type" : "List<modell.join.SchoolMaster_SchoolLevel>"
+  }, {
+    "name" : "daoError",
+    "type" : "ch.ivyteam.ivy.bpm.error.BpmError"
+  }, {
+    "name" : "daoErrorSummary",
+    "type" : "String"
+  }, {
+    "name" : "daoErrorDetails",
+    "type" : "String"
+  }, {
+    "name" : "daoErrorCode",
+    "type" : "Integer"
+  }, {
+    "name" : "daoSmsl",
+    "type" : "modell.join.SchoolMaster_SchoolLevel"
+  }, {
+    "name" : "daoSuccess",
+    "type" : "Boolean"
+  }, {
+    "name" : "daoErrorDetailsList",
+    "type" : "List<java.lang.Throwable>"
+  }, {
+    "name" : "daoSl",
+    "type" : "modell.data.SchoolLevel"
+  }, {
+    "name" : "daoSmList",
+    "type" : "List<modell.data.SchoolMaster>"
+  }, {
+    "name" : "daoSlList",
+    "type" : "List<modell.data.SchoolLevel>"
+  } ]
+}

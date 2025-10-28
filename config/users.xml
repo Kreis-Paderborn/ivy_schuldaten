@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<userConfig>
+    <user>
+        <username>kpbstorka</username>
+        <fullName>Anna Stork</fullName>
+        <emailAddress>StorkA@Kreis-Paderborn.de</emailAddress>
+        <role>2100_EDIT_FB51_SD</role>
+        <role>SD_Start</role>
+    </user>
+    <user>
+        <username>kpbloehrl</username>
+        <fullName>Louise Löhr</fullName>
+        <emailAddress>loehrl@kreis-paderborn.de</emailAddress>
+        <role>2100_EDIT_FB40_SD</role>
+        <role>SD_Start</role>
+    </user>
+    <user>
+        <username>kpbfmerest</username>
+        <password>1234</password>
+        <role>2100_SD_REST</role>
+    </user>
+    <user>
+        <username>kpbtrantowa</username>
+        <fullName>Andreas Trantow</fullName>
+        <emailAddress>TrantowA@Kreis-Paderborn.de</emailAddress>
+        <role>SD_Start_DEV</role>
+    </user>
+</userConfig>

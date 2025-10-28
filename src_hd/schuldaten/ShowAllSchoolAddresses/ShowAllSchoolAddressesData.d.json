@@ -1,0 +1,59 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "ShowAllSchoolAddressesData",
+  "namespace" : "schuldaten.ShowAllSchoolAddresses",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "uiSaList",
+    "type" : "List<modell.data.SchoolAddress>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAaList",
+    "type" : "List<modell.data.AddressAddition>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiSmList",
+    "type" : "List<modell.data.SchoolMaster>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiMaList",
+    "type" : "List<modell.data.MasterAddition>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiEditAddressDtoListAll",
+    "type" : "List<DTO.EditAddressDto>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "filterOptions",
+    "type" : "DTO.filter.AllSchoolAdressFilterDto",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiEditAddressDtoListFiltered",
+    "type" : "List<DTO.EditAddressDto>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "listFilterSize",
+    "type" : "Integer",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "addressID",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "editLocation",
+    "type" : "Boolean",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "editCp",
+    "type" : "Boolean",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "restResponseMessage",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "debugFME",
+    "type" : "Boolean",
+    "modifiers" : [ "PERSISTENT" ]
+  } ]
+}

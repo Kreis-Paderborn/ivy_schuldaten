@@ -1,0 +1,55 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/12.0.0/data-class.json",
+  "simpleName" : "EditSchoolContactPersonsData",
+  "namespace" : "schuldaten.EditSchoolContactPersons",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "uiCpList",
+    "type" : "List<modell.data.ContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiEditCpDtoList",
+    "type" : "List<DTO.EditAddressContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiEditCpDtoTempList",
+    "type" : "List<DTO.EditAddressContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAaCpList",
+    "type" : "List<modell.join.AddressAddition_ContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAaLtList",
+    "type" : "List<modell.join.AddressAddition_LanguageTeacher>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAdress_id",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiSbCpList",
+    "type" : "List<modell.join.SchoolBoard_ContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAnsp_id",
+    "type" : "String",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAa",
+    "type" : "modell.data.AddressAddition",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiRollenReflist",
+    "type" : "List<Reflisten.CpRollen>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAaCpDelList",
+    "type" : "List<modell.join.AddressAddition_ContactPerson>",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "uiAaLtDelList",
+    "type" : "List<modell.join.AddressAddition_LanguageTeacher>",
+    "modifiers" : [ "PERSISTENT" ]
+  } ]
+}
